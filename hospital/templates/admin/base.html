@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin Dashboard{% endblock %} - Trinity Neuro Hospital</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'trinity-navy': '#0F172A',
+                        'medical-teal': '#0D9488'
+                    },
+                    fontFamily: {
+                        'heading': ['Merriweather', 'serif'],
+                        'body': ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Merriweather', serif; }
+    </style>
+</head>
+<body class="bg-slate-50">
+    <div class="flex h-screen overflow-hidden">
+        <aside class="w-64 bg-trinity-navy text-white flex-shrink-0" data-testid="admin-sidebar">
+            <div class="p-6 border-b border-slate-700">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-medical-teal rounded-lg flex items-center justify-center">
+                        <i class="fas fa-hospital-alt text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-heading font-bold text-lg">Trinity Admin</div>
+                        <div class="text-xs text-gray-400">Management Portal</div>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="p-4">
+                <a href="{{ url_for('admin_dashboard') }}" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-slate-700 transition-all mb-2 {% if request.endpoint == 'admin_dashboard' %}bg-slate-700{% endif %}" data-testid="nav-dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="{{ url_for('admin_appointments') }}" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-slate-700 transition-all mb-2 {% if request.endpoint == 'admin_appointments' %}bg-slate-700{% endif %}" data-testid="nav-appointments">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Appointments</span>
+                </a>
+                <a href="{{ url_for('admin_doctors') }}" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-slate-700 transition-all mb-2 {% if 'doctor' in request.endpoint %}bg-slate-700{% endif %}" data-testid="nav-doctors">
+                    <i class="fas fa-user-doctor"></i>
+                    <span>Doctors</span>
+                </a>
+                <a href="{{ url_for('admin_departments') }}" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-slate-700 transition-all mb-2 {% if 'department' in request.endpoint %}bg-slate-700{% endif %}" data-testid="nav-departments">
+                    <i class="fas fa-hospital"></i>
+                    <span>Departments</span>
+                </a>
+                
+                <div class="border-t border-slate-700 my-4"></div>
+                
+                <a href="{{ url_for('home') }}" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-slate-700 transition-all mb-2" target="_blank" data-testid="nav-view-site">
+                    <i class="fas fa-external-link-alt"></i>
+                    <span>View Website</span>
+                </a>
+                <a href="{{ url_for('admin_logout') }}" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-red-600 transition-all" data-testid="nav-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
+        
+        <div class="flex-1 overflow-auto">
+            <header class="bg-white border-b border-slate-200 px-8 py-6" data-testid="admin-header">
+                <div class="flex justify-between items-center">
+                    <h1 class="font-heading font-bold text-2xl text-trinity-navy">{% block page_title %}Dashboard{% endblock %}</h1>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-gray-600">Welcome, {{ session.admin_username }}</span>
+                    </div>
+                </div>
+            </header>
+            
+            <main class="p-8">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="{% if category == 'success' %}bg-green-50 border-green-200 text-green-800{% else %}bg-red-50 border-red-200 text-red-800{% endif %} border rounded-lg px-6 py-4 mb-6" data-testid="flash-message">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+</body>
+</html>

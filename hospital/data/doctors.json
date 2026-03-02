@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "name": "Dr. Rajesh Kumar",
+    "specialization": "Cardiology",
+    "qualification": "MBBS, MD, DM (Cardiology)",
+    "experience": "15 years",
+    "image": "https://images.unsplash.com/photo-1758691461516-7e716e0ca135?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwzfHxkb2N0b3IlMjBwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMHdoaXRlJTIwY29hdCUyMHN0ZXRob3Njb3BlfGVufDB8fHx8MTc3MjQ3MjU3OHww&ixlib=rb-4.1.0&q=85",
+    "availability": "Mon-Sat: 9:00 AM - 5:00 PM",
+    "phone": "+91-9876543210",
+    "email": "rajesh.kumar@trinity.com"
+  },
+  {
+    "id": 2,
+    "name": "Dr. Priya Sharma",
+    "specialization": "Neurology",
+    "qualification": "MBBS, MD, DM (Neurology)",
+    "experience": "12 years",
+    "image": "https://images.unsplash.com/photo-1659353888906-adb3e0041693?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwxfHxtZWRpY2FsJTIwY29uc3VsdGF0aW9uJTIwY29tcGFzc2lvbmF0ZSUyMGRvY3RvciUyMHBhdGllbnR8ZW58MHx8fHwxNzcyNDcyNTc4fDA&ixlib=rb-4.1.0&q=85",
+    "availability": "Mon-Fri: 10:00 AM - 4:00 PM",
+    "phone": "+91-9876543211",
+    "email": "priya.sharma@trinity.com"
+  },
+  {
+    "id": 3,
+    "name": "Dr. Amit Patel",
+    "specialization": "Orthopedics",
+    "qualification": "MBBS, MS (Orthopedics)",
+    "experience": "18 years",
+    "image": "https://images.unsplash.com/photo-1758691461516-7e716e0ca135?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwzfHxkb2N0b3IlMjBwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMHdoaXRlJTIwY29hdCUyMHN0ZXRob3Njb3BlfGVufDB8fHx8MTc3MjQ3MjU3OHww&ixlib=rb-4.1.0&q=85",
+    "availability": "Mon-Sat: 8:00 AM - 2:00 PM",
+    "phone": "+91-9876543212",
+    "email": "amit.patel@trinity.com"
+  },
+  {
+    "id": 4,
+    "name": "Dr. Sunita Desai",
+    "specialization": "Pediatrics",
+    "qualification": "MBBS, MD (Pediatrics)",
+    "experience": "10 years",
+    "image": "https://images.unsplash.com/photo-1659353888906-adb3e0041693?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwxfHxtZWRpY2FsJTIwY29uc3VsdGF0aW9uJTIwY29tcGFzc2lvbmF0ZSUyMGRvY3RvciUyMHBhdGllbnR8ZW58MHx8fHwxNzcyNDcyNTc4fDA&ixlib=rb-4.1.0&q=85",
+    "availability": "Mon-Sat: 9:00 AM - 6:00 PM",
+    "phone": "+91-9876543213",
+    "email": "sunita.desai@trinity.com"
+  },
+  {
+    "id": 5,
+    "name": "Dr. Kavita Reddy",
+    "specialization": "Gynecology",
+    "qualification": "MBBS, MS (Obstetrics & Gynecology)",
+    "experience": "14 years",
+    "image": "https://images.unsplash.com/photo-1659353888906-adb3e0041693?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwxfHxtZWRpY2FsJTIwY29uc3VsdGF0aW9uJTIwY29tcGFzc2lvbmF0ZSUyMGRvY3RvciUyMHBhdGllbnR8ZW58MHx8fHwxNzcyNDcyNTc4fDA&ixlib=rb-4.1.0&q=85",
+    "availability": "Mon-Fri: 10:00 AM - 5:00 PM",
+    "phone": "+91-9876543214",
+    "email": "kavita.reddy@trinity.com"
+  },
+  {
+    "id": 6,
+    "name": "Dr. Vikram Singh",
+    "specialization": "Oncology",
+    "qualification": "MBBS, MD, DM (Medical Oncology)",
+    "experience": "16 years",
+    "image": "https://images.unsplash.com/photo-1758691461516-7e716e0ca135?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwzfHxkb2N0b3IlMjBwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMHdoaXRlJTIwY29hdCUyMHN0ZXRob3Njb3BlfGVufDB8fHx8MTc3MjQ3MjU3OHww&ixlib=rb-4.1.0&q=85",
+    "availability": "Mon-Sat: 9:00 AM - 4:00 PM",
+    "phone": "+91-9876543215",
+    "email": "vikram.singh@trinity.com"
+  },
+  {
+    "id": 7,
+    "name": "Dr. Anjali Mehta",
+    "specialization": "General Medicine",
+    "qualification": "MBBS, MD (Internal Medicine)",
+    "experience": "11 years",
+    "image": "https://images.unsplash.com/photo-1659353888906-adb3e0041693?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwxfHxtZWRpY2FsJTIwY29uc3VsdGF0aW9uJTIwY29tcGFzc2lvbmF0ZSUyMGRvY3RvciUyMHBhdGllbnR8ZW58MHx8fHwxNzcyNDcyNTc4fDA&ixlib=rb-4.1.0&q=85",
+    "availability": "Mon-Sat: 8:00 AM - 6:00 PM",
+    "phone": "+91-9876543216",
+    "email": "anjali.mehta@trinity.com"
+  },
+  {
+    "id": 8,
+    "name": "Dr. Ramesh Iyer",
+    "specialization": "ENT",
+    "qualification": "MBBS, MS (ENT)",
+    "experience": "13 years",
+    "image": "https://images.unsplash.com/photo-1758691461516-7e716e0ca135?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwzfHxkb2N0b3IlMjBwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMHdoaXRlJTIwY29hdCUyMHN0ZXRob3Njb3BlfGVufDB8fHx8MTc3MjQ3MjU3OHww&ixlib=rb-4.1.0&q=85",
+    "availability": "Mon-Fri: 10:00 AM - 3:00 PM",
+    "phone": "+91-9876543217",
+    "email": "ramesh.iyer@trinity.com"
+  }
+]

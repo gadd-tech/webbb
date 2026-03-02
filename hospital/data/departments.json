@@ -1,0 +1,227 @@
+[
+  {
+    "id": 1,
+    "name": "Cardiology",
+    "description": "Our Cardiology department offers comprehensive cardiac care with state-of-the-art technology and experienced cardiologists. We provide diagnosis, treatment, and management of all heart-related conditions.",
+    "services": [
+      "ECG & Echocardiography",
+      "Cardiac Catheterization",
+      "Angioplasty & Stenting",
+      "Heart Failure Management",
+      "Pacemaker Implantation",
+      "Preventive Cardiology"
+    ],
+    "image": "https://images.unsplash.com/photo-1530026341218-8e3d0b803ca6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwzfHxodW1hbiUyMGhlYXJ0JTIwbWVkaWNhbCUyMG1vZGVsJTIwYW5hdG9teXxlbnwwfHx8fDE3NzI0NzI1OTN8MA&ixlib=rb-4.1.0&q=85",
+    "icon": "fa-heart-pulse"
+  },
+  {
+    "id": 2,
+    "name": "Neurology",
+    "description": "Advanced neurological care for brain, spine, and nervous system disorders. Our expert neurologists use cutting-edge diagnostic tools and treatment methods.",
+    "services": [
+      "Stroke Treatment",
+      "Epilepsy Management",
+      "Movement Disorders",
+      "Neuromuscular Disorders",
+      "Headache & Migraine Clinic",
+      "Memory Disorders"
+    ],
+    "image": "https://images.unsplash.com/photo-1631563020241-09beac7791b7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwxfHxkb2N0b3IlMjBleGFtaW5pbmclMjBicmFpbiUyMHNjYW4lMjBuZXVyb2xvZ2lzdHxlbnwwfHx8fDE3NzI0NzI1OTR8MA&ixlib=rb-4.1.0&q=85",
+    "icon": "fa-brain"
+  },
+  {
+    "id": 3,
+    "name": "Orthopedics",
+    "description": "Comprehensive bone, joint, and musculoskeletal care including surgery, sports medicine, and rehabilitation services.",
+    "services": [
+      "Joint Replacement Surgery",
+      "Arthroscopy",
+      "Sports Injury Treatment",
+      "Spine Surgery",
+      "Trauma & Fracture Care",
+      "Pediatric Orthopedics"
+    ],
+    "image": "https://images.unsplash.com/photo-1564725075388-cc8338732289?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwxfHxvcnRob3BlZGljJTIwZG9jdG9yJTIwaG9sZGluZyUyMGJvbmUlMjBtb2RlbCUyMHgtcmF5fGVufDB8fHx8MTc3MjQ3MjU5NXww&ixlib=rb-4.1.0&q=85",
+    "icon": "fa-bone"
+  },
+  {
+    "id": 4,
+    "name": "Pediatrics",
+    "description": "Specialized healthcare for infants, children, and adolescents with a child-friendly environment and experienced pediatricians.",
+    "services": [
+      "Well-Child Checkups",
+      "Vaccination Programs",
+      "Growth & Development Monitoring",
+      "Pediatric Emergency Care",
+      "Neonatal Care",
+      "Childhood Disease Management"
+    ],
+    "image": "https://images.unsplash.com/photo-1758691462164-100b5e356169?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwyfHxwZWRpYXRyaWNpYW4lMjBleGFtaW5pbmclMjBjaGlsZCUyMHBhdGllbnQlMjBob3NwaXRhbHxlbnwwfHx8fDE3NzI0NzI1OTR8MA&ixlib=rb-4.1.0&q=85",
+    "icon": "fa-child"
+  },
+  {
+    "id": 5,
+    "name": "Gynecology",
+    "description": "Complete women's healthcare including obstetrics, gynecological surgeries, and reproductive health services.",
+    "services": [
+      "Prenatal & Postnatal Care",
+      "High-Risk Pregnancy Management",
+      "Gynecological Surgery",
+      "Infertility Treatment",
+      "Menopause Management",
+      "Family Planning"
+    ],
+    "image": "https://images.unsplash.com/photo-1766315746079-215ff5115e9f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBob3NwaXRhbCUyMG9wZXJhdGluZyUyMHJvb20lMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc3MjQ3MjU3OXww&ixlib=rb-4.1.0&q=85",
+    "icon": "fa-person-dress"
+  },
+  {
+    "id": 6,
+    "name": "Oncology",
+    "description": "Comprehensive cancer care with advanced treatment options including chemotherapy, radiation therapy, and surgical oncology.",
+    "services": [
+      "Cancer Screening & Diagnosis",
+      "Chemotherapy",
+      "Radiation Therapy",
+      "Surgical Oncology",
+      "Palliative Care",
+      "Cancer Rehabilitation"
+    ],
+    "image": "https://images.unsplash.com/photo-1766315746079-215ff5115e9f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBob3NwaXRhbCUyMG9wZXJhdGluZyUyMHJvb20lMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc3MjQ3MjU3OXww&ixlib=rb-4.1.0&q=85",
+    "icon": "fa-ribbon"
+  },
+  {
+    "id": 7,
+    "name": "General Medicine",
+    "description": "Primary care services for diagnosis and treatment of common medical conditions and health maintenance.",
+    "services": [
+      "Health Check-ups",
+      "Chronic Disease Management",
+      "Preventive Care",
+      "Vaccination",
+      "General Consultations",
+      "Health Counseling"
+    ],
+    "image": "https://images.unsplash.com/photo-1766315746079-215ff5115e9f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBob3NwaXRhbCUyMG9wZXJhdGluZyUyMHJvb20lMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc3MjQ3MjU3OXww&ixlib=rb-4.1.0&q=85",
+    "icon": "fa-stethoscope"
+  },
+  {
+    "id": 8,
+    "name": "ENT",
+    "description": "Ear, Nose, and Throat specialists providing medical and surgical treatment for ENT disorders.",
+    "services": [
+      "Hearing Disorders",
+      "Sinus Treatment",
+      "Throat & Voice Disorders",
+      "Sleep Apnea Management",
+      "ENT Surgery",
+      "Allergy Testing"
+    ],
+    "image": "https://images.unsplash.com/photo-1766315746079-215ff5115e9f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBob3NwaXRhbCUyMG9wZXJhdGluZyUyMHJvb20lMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc3MjQ3MjU3OXww&ixlib=rb-4.1.0&q=85",
+    "icon": "fa-ear-listen"
+  },
+  {
+    "id": 9,
+    "name": "Dermatology",
+    "description": "Comprehensive skin, hair, and nail care with both medical and cosmetic dermatology services.",
+    "services": [
+      "Skin Disease Treatment",
+      "Acne Management",
+      "Hair Loss Treatment",
+      "Cosmetic Dermatology",
+      "Laser Treatments",
+      "Skin Cancer Screening"
+    ],
+    "image": "https://images.unsplash.com/photo-1766315746079-215ff5115e9f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBob3NwaXRhbCUyMG9wZXJhdGluZyUyMHJvb20lMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc3MjQ3MjU3OXww&ixlib=rb-4.1.0&q=85",
+    "icon": "fa-hand-dots"
+  },
+  {
+    "id": 10,
+    "name": "Radiology",
+    "description": "Advanced imaging and diagnostic services using state-of-the-art equipment and expert radiologists.",
+    "services": [
+      "X-Ray",
+      "CT Scan",
+      "MRI",
+      "Ultrasound",
+      "Mammography",
+      "Interventional Radiology"
+    ],
+    "image": "https://images.unsplash.com/photo-1766315746079-215ff5115e9f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBob3NwaXRhbCUyMG9wZXJhdGluZyUyMHJvb20lMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc3MjQ3MjU3OXww&ixlib=rb-4.1.0&q=85",
+    "icon": "fa-x-ray"
+  },
+  {
+    "id": 11,
+    "name": "Emergency & Trauma",
+    "description": "24/7 emergency medical services with rapid response team and fully equipped trauma center.",
+    "services": [
+      "24/7 Emergency Care",
+      "Trauma Management",
+      "Critical Care",
+      "Ambulance Services",
+      "Emergency Surgery",
+      "Poison Control"
+    ],
+    "image": "https://images.unsplash.com/photo-1766315746079-215ff5115e9f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBob3NwaXRhbCUyMG9wZXJhdGluZyUyMHJvb20lMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc3MjQ3MjU3OXww&ixlib=rb-4.1.0&q=85",
+    "icon": "fa-truck-medical"
+  },
+  {
+    "id": 12,
+    "name": "ICU",
+    "description": "Intensive Care Unit with round-the-clock monitoring and advanced life support systems.",
+    "services": [
+      "Critical Patient Monitoring",
+      "Ventilator Support",
+      "Post-Surgical Care",
+      "Cardiac ICU",
+      "Neuro ICU",
+      "Pediatric ICU"
+    ],
+    "image": "https://images.unsplash.com/photo-1766315746079-215ff5115e9f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBob3NwaXRhbCUyMG9wZXJhdGluZyUyMHJvb20lMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc3MjQ3MjU3OXww&ixlib=rb-4.1.0&q=85",
+    "icon": "fa-bed-pulse"
+  },
+  {
+    "id": 13,
+    "name": "Diagnostics",
+    "description": "Comprehensive diagnostic laboratory services with accurate and timely results.",
+    "services": [
+      "Blood Tests",
+      "Pathology",
+      "Microbiology",
+      "Biochemistry",
+      "Molecular Diagnostics",
+      "Home Sample Collection"
+    ],
+    "image": "https://images.unsplash.com/photo-1766315746079-215ff5115e9f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBob3NwaXRhbCUyMG9wZXJhdGluZyUyMHJvb20lMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc3MjQ3MjU3OXww&ixlib=rb-4.1.0&q=85",
+    "icon": "fa-flask"
+  },
+  {
+    "id": 14,
+    "name": "Physiotherapy",
+    "description": "Rehabilitation services to restore movement and function with personalized treatment plans.",
+    "services": [
+      "Post-Surgery Rehabilitation",
+      "Sports Injury Recovery",
+      "Pain Management",
+      "Neurological Rehabilitation",
+      "Orthopedic Physiotherapy",
+      "Geriatric Physiotherapy"
+    ],
+    "image": "https://images.unsplash.com/photo-1766315746079-215ff5115e9f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBob3NwaXRhbCUyMG9wZXJhdGluZyUyMHJvb20lMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc3MjQ3MjU3OXww&ixlib=rb-4.1.0&q=85",
+    "icon": "fa-dumbbell"
+  },
+  {
+    "id": 15,
+    "name": "Urology",
+    "description": "Specialized care for urinary tract and male reproductive system disorders.",
+    "services": [
+      "Kidney Stone Treatment",
+      "Prostate Care",
+      "Urinary Tract Infections",
+      "Bladder Disorders",
+      "Male Infertility",
+      "Minimally Invasive Surgery"
+    ],
+    "image": "https://images.unsplash.com/photo-1766315746079-215ff5115e9f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBob3NwaXRhbCUyMG9wZXJhdGluZyUyMHJvb20lMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc3MjQ3MjU3OXww&ixlib=rb-4.1.0&q=85",
+    "icon": "fa-droplet"
+  }
+]

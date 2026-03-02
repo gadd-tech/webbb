@@ -1,0 +1,102 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" data-testid="stats-cards">
+    <div class="bg-white rounded-xl shadow-sm p-6 border border-slate-100" data-testid="stat-total-appointments">
+        <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                <i class="fas fa-calendar-check text-blue-600 text-xl"></i>
+            </div>
+            <span class="text-3xl font-bold text-trinity-navy">{{ stats.total_appointments }}</span>
+        </div>
+        <h3 class="text-gray-600 font-medium">Total Appointments</h3>
+    </div>
+    
+    <div class="bg-white rounded-xl shadow-sm p-6 border border-slate-100" data-testid="stat-today-appointments">
+        <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                <i class="fas fa-clock text-green-600 text-xl"></i>
+            </div>
+            <span class="text-3xl font-bold text-trinity-navy">{{ stats.today_appointments }}</span>
+        </div>
+        <h3 class="text-gray-600 font-medium">Today's Appointments</h3>
+    </div>
+    
+    <div class="bg-white rounded-xl shadow-sm p-6 border border-slate-100" data-testid="stat-pending-appointments">
+        <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                <i class="fas fa-hourglass-half text-yellow-600 text-xl"></i>
+            </div>
+            <span class="text-3xl font-bold text-trinity-navy">{{ stats.pending_appointments }}</span>
+        </div>
+        <h3 class="text-gray-600 font-medium">Pending Appointments</h3>
+    </div>
+    
+    <div class="bg-white rounded-xl shadow-sm p-6 border border-slate-100" data-testid="stat-total-doctors">
+        <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 bg-medical-teal/10 rounded-lg flex items-center justify-center">
+                <i class="fas fa-user-doctor text-medical-teal text-xl"></i>
+            </div>
+            <span class="text-3xl font-bold text-trinity-navy">{{ stats.total_doctors }}</span>
+        </div>
+        <h3 class="text-gray-600 font-medium">Total Doctors</h3>
+    </div>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-slate-100" data-testid="recent-appointments">
+    <div class="p-6 border-b border-slate-100">
+        <h2 class="font-heading font-bold text-xl text-trinity-navy">Recent Appointments</h2>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full">
+            <thead class="bg-slate-50">
+                <tr>
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-trinity-navy">Patient</th>
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-trinity-navy">Department</th>
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-trinity-navy">Doctor</th>
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-trinity-navy">Date</th>
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-trinity-navy">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if recent_appointments %}
+                    {% for appointment in recent_appointments|reverse %}
+                    <tr class="border-t border-slate-100" data-testid="appointment-row-{{ appointment.id }}">
+                        <td class="px-6 py-4">
+                            <div>
+                                <div class="font-medium text-trinity-navy">{{ appointment.patient_name }}</div>
+                                <div class="text-sm text-gray-500">{{ appointment.patient_phone }}</div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-gray-700">{{ appointment.department }}</td>
+                        <td class="px-6 py-4 text-gray-700">{{ appointment.doctor }}</td>
+                        <td class="px-6 py-4 text-gray-700">{{ appointment.appointment_date }}</td>
+                        <td class="px-6 py-4">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-medium 
+                                {% if appointment.status == 'Pending' %}bg-yellow-100 text-yellow-800
+                                {% elif appointment.status == 'Confirmed' %}bg-green-100 text-green-800
+                                {% elif appointment.status == 'Completed' %}bg-blue-100 text-blue-800
+                                {% else %}bg-red-100 text-red-800{% endif %}">
+                                {{ appointment.status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="px-6 py-8 text-center text-gray-500">No appointments yet</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+    <div class="p-6 border-t border-slate-100">
+        <a href="{{ url_for('admin_appointments') }}" class="text-medical-teal hover:text-teal-700 font-medium" data-testid="view-all-appointments">
+            View All Appointments <i class="fas fa-arrow-right ml-1"></i>
+        </a>
+    </div>
+</div>
+{% endblock %}

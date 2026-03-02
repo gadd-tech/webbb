@@ -1,0 +1,46 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}Add Department{% endblock %}
+{% block page_title %}Add New Department{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl">
+    <form method="POST" class="bg-white rounded-xl shadow-sm p-8 border border-slate-100" data-testid="add-department-form">
+        <div class="mb-6">
+            <label class="block text-sm font-medium text-trinity-navy mb-2">Department Name *</label>
+            <input type="text" name="name" required class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="Cardiology" data-testid="input-name">
+        </div>
+        
+        <div class="mb-6">
+            <label class="block text-sm font-medium text-trinity-navy mb-2">Description *</label>
+            <textarea name="description" required rows="4" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="Enter department description" data-testid="input-description"></textarea>
+        </div>
+        
+        <div class="mb-6">
+            <label class="block text-sm font-medium text-trinity-navy mb-2">Services (comma-separated) *</label>
+            <textarea name="services" required rows="3" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="Service 1, Service 2, Service 3" data-testid="input-services"></textarea>
+            <p class="text-xs text-gray-500 mt-1">Enter services separated by commas</p>
+        </div>
+        
+        <div class="mb-6">
+            <label class="block text-sm font-medium text-trinity-navy mb-2">Icon Class *</label>
+            <input type="text" name="icon" required class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="fa-heart-pulse" value="fa-hospital" data-testid="input-icon">
+            <p class="text-xs text-gray-500 mt-1">FontAwesome icon class (e.g., fa-heart-pulse, fa-brain)</p>
+        </div>
+        
+        <div class="mb-8">
+            <label class="block text-sm font-medium text-trinity-navy mb-2">Image URL *</label>
+            <input type="url" name="image" required class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="https://example.com/department-image.jpg" data-testid="input-image">
+        </div>
+        
+        <div class="flex space-x-4">
+            <button type="submit" class="bg-medical-teal text-white hover:bg-teal-700 transition-all rounded-lg px-8 py-3 font-medium shadow-lg hover:shadow-xl" data-testid="submit-department">
+                Add Department
+            </button>
+            <a href="{{ url_for('admin_departments') }}" class="bg-gray-200 text-gray-700 hover:bg-gray-300 transition-all rounded-lg px-8 py-3 font-medium" data-testid="cancel-button">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

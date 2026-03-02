@@ -1,0 +1,43 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}Doctors{% endblock %}
+{% block page_title %}Manage Doctors{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex justify-end" data-testid="doctors-header">
+    <a href="{{ url_for('add_doctor') }}" class="bg-medical-teal text-white hover:bg-teal-700 transition-all rounded-lg px-6 py-3 font-medium shadow-lg hover:shadow-xl inline-flex items-center space-x-2" data-testid="add-doctor-button">
+        <i class="fas fa-plus"></i>
+        <span>Add New Doctor</span>
+    </a>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="doctors-list">
+    {% for doctor in doctors %}
+    <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden" data-testid="doctor-card-{{ doctor.id }}">
+        <div class="p-6">
+            <div class="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4 border-4 border-medical-teal/20">
+                <img src="{{ doctor.image }}" alt="{{ doctor.name }}" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-heading font-bold text-lg text-trinity-navy text-center mb-2">{{ doctor.name }}</h3>
+            <p class="text-medical-teal text-center font-medium mb-2">{{ doctor.specialization }}</p>
+            <p class="text-sm text-gray-600 text-center mb-4">{{ doctor.qualification }}</p>
+            
+            <div class="text-xs text-gray-500 space-y-1 mb-4">
+                <div><i class="fas fa-briefcase mr-2"></i>{{ doctor.experience }}</div>
+                <div><i class="fas fa-phone mr-2"></i>{{ doctor.phone }}</div>
+                <div><i class="fas fa-clock mr-2"></i>{{ doctor.availability }}</div>
+            </div>
+            
+            <div class="flex space-x-2">
+                <a href="{{ url_for('edit_doctor', doctor_id=doctor.id) }}" class="flex-1 bg-blue-500 text-white hover:bg-blue-600 transition-all rounded-lg px-4 py-2 text-center text-sm font-medium" data-testid="edit-doctor-{{ doctor.id }}">
+                    <i class="fas fa-edit mr-1"></i> Edit
+                </a>
+                <a href="{{ url_for('delete_doctor', doctor_id=doctor.id) }}" onclick="return confirm('Are you sure you want to delete this doctor?')" class="flex-1 bg-red-500 text-white hover:bg-red-600 transition-all rounded-lg px-4 py-2 text-center text-sm font-medium" data-testid="delete-doctor-{{ doctor.id }}">
+                    <i class="fas fa-trash mr-1"></i> Delete
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

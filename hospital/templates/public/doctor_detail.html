@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ doctor.name }} - Trinity Neuro & Multispeciality Hospital{% endblock %}
+
+{% block content %}
+<div class="bg-trinity-navy text-white py-20" data-testid="doctor-hero">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+            <div class="w-48 h-48 rounded-full overflow-hidden border-8 border-white/20 flex-shrink-0">
+                <img src="{{ doctor.image }}" alt="{{ doctor.name }}" class="w-full h-full object-cover">
+            </div>
+            <div>
+                <h1 class="font-heading font-bold text-5xl mb-4" data-testid="doctor-name">{{ doctor.name }}</h1>
+                <p class="text-2xl text-medical-teal mb-4">{{ doctor.specialization }}</p>
+                <p class="text-lg text-gray-300 mb-6">{{ doctor.qualification }}</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-briefcase text-medical-teal"></i>
+                        <span>{{ doctor.experience }} Experience</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-clock text-medical-teal"></i>
+                        <span>{{ doctor.availability }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="py-20 md:py-32" data-testid="doctor-details">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div class="md:col-span-2">
+                <h2 class="font-heading font-bold text-4xl text-trinity-navy mb-6">About Doctor</h2>
+                <p class="text-neutral-text leading-relaxed mb-6">
+                    {{ doctor.name }} is a highly qualified {{ doctor.specialization }} specialist with {{ doctor.experience }} of experience in providing exceptional medical care. With a strong educational background ({{ doctor.qualification }}), the doctor has helped numerous patients achieve better health outcomes.
+                </p>
+                <p class="text-neutral-text leading-relaxed mb-6">
+                    Dedicated to staying at the forefront of medical advancements, {{ doctor.name }} combines clinical expertise with a compassionate approach to patient care, ensuring each patient receives personalized treatment tailored to their specific needs.
+                </p>
+                
+                <h3 class="font-heading font-bold text-2xl text-trinity-navy mb-4 mt-12">Areas of Expertise</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-white rounded-lg shadow-sm p-4 border border-slate-100">
+                        <i class="fas fa-check-circle text-medical-teal mr-2"></i>
+                        <span class="text-neutral-text">Diagnosis & Treatment</span>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-sm p-4 border border-slate-100">
+                        <i class="fas fa-check-circle text-medical-teal mr-2"></i>
+                        <span class="text-neutral-text">Patient Counseling</span>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-sm p-4 border border-slate-100">
+                        <i class="fas fa-check-circle text-medical-teal mr-2"></i>
+                        <span class="text-neutral-text">Preventive Care</span>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-sm p-4 border border-slate-100">
+                        <i class="fas fa-check-circle text-medical-teal mr-2"></i>
+                        <span class="text-neutral-text">Advanced Procedures</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <div class="bg-white rounded-xl shadow-lg p-8 border border-slate-100 sticky top-24">
+                    <h3 class="font-heading font-bold text-2xl text-trinity-navy mb-6">Contact Information</h3>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-phone text-medical-teal mt-1"></i>
+                            <div>
+                                <p class="text-sm text-gray-500">Phone</p>
+                                <p class="font-medium">{{ doctor.phone }}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-envelope text-medical-teal mt-1"></i>
+                            <div>
+                                <p class="text-sm text-gray-500">Email</p>
+                                <p class="font-medium text-sm">{{ doctor.email }}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-clock text-medical-teal mt-1"></i>
+                            <div>
+                                <p class="text-sm text-gray-500">Availability</p>
+                                <p class="font-medium">{{ doctor.availability }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="{{ url_for('book_appointment') }}" class="block w-full bg-medical-teal text-white hover:bg-teal-700 transition-all rounded-lg px-6 py-4 font-bold text-center shadow-lg hover:shadow-xl" data-testid="book-appointment-button">
+                        Book Appointment
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

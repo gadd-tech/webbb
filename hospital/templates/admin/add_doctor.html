@@ -1,0 +1,69 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}Add Doctor{% endblock %}
+{% block page_title %}Add New Doctor{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl">
+    <form method="POST" class="bg-white rounded-xl shadow-sm p-8 border border-slate-100" data-testid="add-doctor-form">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div>
+                <label class="block text-sm font-medium text-trinity-navy mb-2">Doctor Name *</label>
+                <input type="text" name="name" required class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="Dr. John Doe" data-testid="input-name">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-trinity-navy mb-2">Specialization *</label>
+                <select name="specialization" required class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" data-testid="select-specialization">
+                    <option value="">Select Department</option>
+                    {% for dept in departments %}
+                    <option value="{{ dept.name }}">{{ dept.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        
+        <div class="mb-6">
+            <label class="block text-sm font-medium text-trinity-navy mb-2">Qualification *</label>
+            <input type="text" name="qualification" required class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="MBBS, MD, DM" data-testid="input-qualification">
+        </div>
+        
+        <div class="mb-6">
+            <label class="block text-sm font-medium text-trinity-navy mb-2">Experience *</label>
+            <input type="text" name="experience" required class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="15 years" data-testid="input-experience">
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div>
+                <label class="block text-sm font-medium text-trinity-navy mb-2">Phone *</label>
+                <input type="tel" name="phone" required class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="+91-9876543210" data-testid="input-phone">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-trinity-navy mb-2">Email *</label>
+                <input type="email" name="email" required class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="doctor@trinity.com" data-testid="input-email">
+            </div>
+        </div>
+        
+        <div class="mb-6">
+            <label class="block text-sm font-medium text-trinity-navy mb-2">Availability *</label>
+            <input type="text" name="availability" required class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="Mon-Sat: 9:00 AM - 5:00 PM" data-testid="input-availability">
+        </div>
+        
+        <div class="mb-8">
+            <label class="block text-sm font-medium text-trinity-navy mb-2">Image URL *</label>
+            <input type="url" name="image" required class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="https://example.com/doctor-image.jpg" data-testid="input-image">
+            <p class="text-xs text-gray-500 mt-1">Enter the URL of the doctor's profile image</p>
+        </div>
+        
+        <div class="flex space-x-4">
+            <button type="submit" class="bg-medical-teal text-white hover:bg-teal-700 transition-all rounded-lg px-8 py-3 font-medium shadow-lg hover:shadow-xl" data-testid="submit-doctor">
+                Add Doctor
+            </button>
+            <a href="{{ url_for('admin_doctors') }}" class="bg-gray-200 text-gray-700 hover:bg-gray-300 transition-all rounded-lg px-8 py-3 font-medium" data-testid="cancel-button">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}
