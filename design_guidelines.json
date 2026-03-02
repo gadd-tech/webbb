@@ -1,0 +1,132 @@
+{
+  "brand_identity": {
+    "name": "Trinity Neuro & Multispeciality Hospital",
+    "tone": "Corporate, Trustworthy, Advanced, Compassionate",
+    "colors": {
+      "primary": "#0F172A",
+      "primary_name": "Trinity Navy",
+      "secondary": "#0D9488",
+      "secondary_name": "Medical Teal",
+      "accent": "#0EA5E9",
+      "accent_name": "Tech Blue",
+      "neutral_bg": "#F8FAFC",
+      "neutral_text": "#334155",
+      "emergency": "#EF4444",
+      "white": "#FFFFFF"
+    },
+    "typography": {
+      "headings": {
+        "family": "Merriweather, serif",
+        "weights": ["300", "700"],
+        "usage": "Use for all H1-H3 headers. 'Light' (300) for elegance, 'Bold' (700) for impact."
+      },
+      "body": {
+        "family": "Plus Jakarta Sans, sans-serif",
+        "weights": ["400", "500", "600"],
+        "usage": "Use for all body text, UI elements, and buttons."
+      }
+    }
+  },
+  "layout_strategies": {
+    "grid_system": {
+      "type": "Bento Grid",
+      "description": "Do not use uniform grids. Use col-span-2 or row-span-2 for key departments (Neuro/Cardio). Mix aspect ratios.",
+      "classes": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6"
+    },
+    "spacing": {
+      "section_padding": "py-20 md:py-32",
+      "container_padding": "px-6 md:px-12",
+      "card_padding": "p-8"
+    }
+  },
+  "ui_components": {
+    "navbar": {
+      "style": "Sticky, White background with subtle shadow.",
+      "elements": ["Logo (Left)", "Mega Menu (Center)", "Emergency Number (Right)", "Book Appointment Button (Right)"]
+    },
+    "buttons": {
+      "primary": "bg-slate-900 text-white hover:bg-slate-800 transition-all rounded-lg px-8 py-3 font-medium shadow-lg hover:shadow-xl",
+      "secondary": "bg-white text-slate-900 border border-slate-200 hover:bg-slate-50 transition-all rounded-lg px-8 py-3 font-medium",
+      "emergency": "bg-red-500 text-white hover:bg-red-600 rounded-full px-6 py-2 text-sm font-bold animate-pulse"
+    },
+    "cards": {
+      "department": "bg-white rounded-xl shadow-sm hover:shadow-md transition-all border border-slate-100 group overflow-hidden",
+      "doctor": "bg-white rounded-xl shadow-sm hover:shadow-lg transition-all border border-slate-100 flex flex-col items-center p-6 text-center"
+    },
+    "forms": {
+      "style": "Minimalist corporate. No default browser inputs.",
+      "input_classes": "w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all"
+    }
+  },
+  "tech_stack_rules": {
+    "framework": "Flask (Python)",
+    "templating": "Jinja2",
+    "css": "Tailwind CSS (via CDN for simplicity or static file)",
+    "conventions": [
+      "Use {% extends 'base.html' %} for all pages.",
+      "Use url_for('static', filename='...') for assets.",
+      "Keep logic in routes.py, keep templates clean.",
+      "Use macros for repeated components like Doctor Cards."
+    ]
+  },
+  "image_assets": {
+    "hero": [
+      {
+        "url": "https://images.unsplash.com/photo-1769698678497-c41f0ab47c3e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBob3NwaXRhbCUyMGJ1aWxkaW5nJTIwZXh0ZXJpb3IlMjBnbGFzcyUyMGNvcnBvcmF0ZXxlbnwwfHx8fDE3NzI0NzI1Nzd8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Modern Hospital Exterior",
+        "category": "Hero Background"
+      }
+    ],
+    "departments": [
+      {
+        "url": "https://images.unsplash.com/photo-1530026341218-8e3d0b803ca6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwzfHxodW1hbiUyMGhlYXJ0JTIwbWVkaWNhbCUyMG1vZGVsJTIwYW5hdG9teXxlbnwwfHx8fDE3NzI0NzI1OTN8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Cardiology",
+        "category": "Department"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1631563020241-09beac7791b7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwxfHxkb2N0b3IlMjBleGFtaW5pbmclMjBicmFpbiUyMHNjYW4lMjBuZXVyb2xvZ2lzdHxlbnwwfHx8fDE3NzI0NzI1OTR8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Neurology",
+        "category": "Department"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1564725075388-cc8338732289?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwxfHxvcnRob3BlZGljJTIwZG9jdG9yJTIwaG9sZGluZyUyMGJvbmUlMjBtb2RlbCUyMHgtcmF5fGVufDB8fHx8MTc3MjQ3MjU5NXww&ixlib=rb-4.1.0&q=85",
+        "alt": "Orthopedics",
+        "category": "Department"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1758691462164-100b5e356169?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwyfHxwZWRpYXRyaWNpYW4lMjBleGFtaW5pbmclMjBjaGlsZCUyMHBhdGllbnQlMjBob3NwaXRhbHxlbnwwfHx8fDE3NzI0NzI1OTR8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Pediatrics",
+        "category": "Department"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1766315746079-215ff5115e9f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBob3NwaXRhbCUyMG9wZXJhdGluZyUyMHJvb20lMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc3MjQ3MjU3OXww&ixlib=rb-4.1.0&q=85",
+        "alt": "Surgery/General",
+        "category": "Department"
+      }
+    ],
+    "doctors": [
+      {
+        "url": "https://images.unsplash.com/photo-1758691461516-7e716e0ca135?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwzfHxkb2N0b3IlMjBwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMHdoaXRlJTIwY29hdCUyMHN0ZXRob3Njb3BlfGVufDB8fHx8MTc3MjQ3MjU3OHww&ixlib=rb-4.1.0&q=85",
+        "alt": "Senior Doctor Male",
+        "category": "Profile"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1659353888906-adb3e0041693?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwxfHxtZWRpY2FsJTIwY29uc3VsdGF0aW9uJTIwY29tcGFzc2lvbmF0ZSUyMGRvY3RvciUyMHBhdGllbnR8ZW58MHx8fHwxNzcyNDcyNTc4fDA&ixlib=rb-4.1.0&q=85",
+        "alt": "Senior Doctor Female",
+        "category": "Profile"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1755189118414-14c8dacdb082?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwxfHxkb2N0b3IlMjBwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMHdoaXRlJTIwY29hdCUyMHN0ZXRob3Njb3BlfGVufDB8fHx8MTc3MjQ3MjU3OHww&ixlib=rb-4.1.0&q=85",
+        "alt": "Team of Doctors",
+        "category": "About Us"
+      }
+    ]
+  },
+  "universal_guidelines": [
+    "Do not use gradients for backgrounds. Use subtle solid colors.",
+    "Use 2-3x more padding than you think is necessary.",
+    "Ensure high contrast for text reading (Accessibility).",
+    "Add hover effects to all interactive elements (transform: translateY(-2px)).",
+    "Use data-testid on all interactive elements."
+  ]
+}
