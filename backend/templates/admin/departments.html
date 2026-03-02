@@ -1,0 +1,60 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}Departments{% endblock %}
+{% block page_title %}Manage Departments{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex justify-end" data-testid="departments-header">
+    <a href="{{ url_for('add_department') }}" class="bg-medical-teal text-white hover:bg-teal-700 transition-all rounded-lg px-6 py-3 font-medium shadow-lg hover:shadow-xl inline-flex items-center space-x-2" data-testid="add-department-button">
+        <i class="fas fa-plus"></i>
+        <span>Add New Department</span>
+    </a>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-slate-100" data-testid="departments-table">
+    <div class="overflow-x-auto">
+        <table class="w-full">
+            <thead class="bg-slate-50">
+                <tr>
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-trinity-navy">ID</th>
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-trinity-navy">Department</th>
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-trinity-navy">Description</th>
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-trinity-navy">Services</th>
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-trinity-navy">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for dept in departments %}
+                <tr class="border-t border-slate-100" data-testid="department-row-{{ dept.id }}">
+                    <td class="px-6 py-4 font-medium text-trinity-navy">{{ dept.id }}</td>
+                    <td class="px-6 py-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-medical-teal/10 rounded-lg flex items-center justify-center">
+                                <i class="fas {{ dept.icon }} text-medical-teal"></i>
+                            </div>
+                            <span class="font-medium text-trinity-navy">{{ dept.name }}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-700 max-w-md">
+                        {{ dept.description[:100] }}{% if dept.description|length > 100 %}...{% endif %}
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-700">
+                        {{ dept.services|length }} services
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex space-x-2">
+                            <a href="{{ url_for('edit_department', dept_id=dept.id) }}" class="bg-blue-500 text-white hover:bg-blue-600 transition-all rounded-lg px-3 py-1 text-sm font-medium" data-testid="edit-department-{{ dept.id }}">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="{{ url_for('delete_department', dept_id=dept.id) }}" onclick="return confirm('Are you sure you want to delete this department?')" class="bg-red-500 text-white hover:bg-red-600 transition-all rounded-lg px-3 py-1 text-sm font-medium" data-testid="delete-department-{{ dept.id }}">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

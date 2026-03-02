@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Trinity Neuro & Multispeciality Hospital{% endblock %}</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'trinity-navy': '#0F172A',
+                        'medical-teal': '#0D9488',
+                        'tech-blue': '#0EA5E9',
+                        'neutral-bg': '#F8FAFC',
+                        'neutral-text': '#334155'
+                    },
+                    fontFamily: {
+                        'heading': ['Merriweather', 'serif'],
+                        'body': ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Merriweather', serif;
+        }
+        
+        /* Smooth animations */
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Enhanced button hover */
+        .btn-primary {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(13, 148, 136, 0.3), 0 10px 10px -5px rgba(13, 148, 136, 0.2);
+        }
+        
+        /* Card hover effects */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Mobile menu animation */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .mobile-menu.active {
+            max-height: 500px;
+        }
+        
+        /* Glass effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        
+        /* Fade in animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-neutral-bg text-neutral-text">
+    
+    <nav class="bg-white/95 backdrop-blur-md sticky top-0 z-50 shadow-sm border-b border-gray-100" data-testid="main-navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex justify-between items-center py-5">
+                <a href="{{ url_for('home') }}" class="flex items-center space-x-3 group" data-testid="logo-link">
+                    <div class="w-14 h-14 bg-gradient-to-br from-medical-teal to-teal-600 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-300 group-hover:scale-105">
+                        <i class="fas fa-hospital-alt text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-heading font-bold text-xl text-trinity-navy">Trinity Neuro</div>
+                        <div class="text-xs text-gray-500 font-medium">& Multispeciality</div>
+                    </div>
+                </a>
+                
+                <div class="hidden lg:flex items-center space-x-10">
+                    <a href="{{ url_for('home') }}" class="text-neutral-text hover:text-medical-teal font-medium relative group" data-testid="nav-home">
+                        Home
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-medical-teal transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="{{ url_for('about') }}" class="text-neutral-text hover:text-medical-teal font-medium relative group" data-testid="nav-about">
+                        About
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-medical-teal transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="{{ url_for('departments') }}" class="text-neutral-text hover:text-medical-teal font-medium relative group" data-testid="nav-departments">
+                        Departments
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-medical-teal transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="{{ url_for('doctors') }}" class="text-neutral-text hover:text-medical-teal font-medium relative group" data-testid="nav-doctors">
+                        Doctors
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-medical-teal transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="{{ url_for('contact') }}" class="text-neutral-text hover:text-medical-teal font-medium relative group" data-testid="nav-contact">
+                        Contact
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-medical-teal transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="{{ url_for('emergency') }}" class="hidden md:flex items-center space-x-2 bg-red-500 text-white hover:bg-red-600 rounded-full px-5 py-2.5 text-sm font-bold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105" data-testid="emergency-button">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>Emergency</span>
+                    </a>
+                    <a href="{{ url_for('book_appointment') }}" class="bg-trinity-navy text-white hover:bg-slate-800 rounded-xl px-7 py-3 font-semibold shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-105" data-testid="book-appointment-button">
+                        Book Appointment
+                    </a>
+                    <button class="lg:hidden text-trinity-navy text-2xl hover:text-medical-teal transition-colors duration-300" data-testid="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="mobileMenu" class="mobile-menu lg:hidden bg-white border-t border-gray-100">
+            <div class="px-6 py-6 space-y-4">
+                <a href="{{ url_for('home') }}" class="block text-neutral-text hover:text-medical-teal font-medium py-2 px-4 rounded-lg hover:bg-medical-teal/5 transition-all">Home</a>
+                <a href="{{ url_for('about') }}" class="block text-neutral-text hover:text-medical-teal font-medium py-2 px-4 rounded-lg hover:bg-medical-teal/5 transition-all">About</a>
+                <a href="{{ url_for('departments') }}" class="block text-neutral-text hover:text-medical-teal font-medium py-2 px-4 rounded-lg hover:bg-medical-teal/5 transition-all">Departments</a>
+                <a href="{{ url_for('doctors') }}" class="block text-neutral-text hover:text-medical-teal font-medium py-2 px-4 rounded-lg hover:bg-medical-teal/5 transition-all">Doctors</a>
+                <a href="{{ url_for('contact') }}" class="block text-neutral-text hover:text-medical-teal font-medium py-2 px-4 rounded-lg hover:bg-medical-teal/5 transition-all">Contact</a>
+                <a href="{{ url_for('emergency') }}" class="block text-red-500 font-bold py-2 px-4 rounded-lg hover:bg-red-50 transition-all">Emergency</a>
+            </div>
+        </div>
+    </nav>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="max-w-7xl mx-auto px-6 md:px-12 mt-8">
+                {% for category, message in messages %}
+                    <div class="{% if category == 'success' %}bg-gradient-to-r from-green-50 to-emerald-50 border-green-300 text-green-800{% else %}bg-gradient-to-r from-red-50 to-rose-50 border-red-300 text-red-800{% endif %} border-l-4 rounded-xl px-8 py-5 mb-4 shadow-md fade-in-up" data-testid="flash-message">
+                        <div class="flex items-center">
+                            <i class="fas {% if category == 'success' %}fa-check-circle{% else %}fa-exclamation-circle{% endif %} mr-3 text-xl"></i>
+                            <span class="font-medium">{{ message }}</span>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    
+    {% block content %}{% endblock %}
+    
+    <footer class="bg-gradient-to-br from-trinity-navy to-slate-900 text-white py-24 mt-32" data-testid="main-footer">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16">
+                <div>
+                    <div class="flex items-center space-x-3 mb-8">
+                        <div class="w-14 h-14 bg-medical-teal rounded-xl flex items-center justify-center shadow-lg">
+                            <i class="fas fa-hospital-alt text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-heading font-bold text-xl">Trinity Neuro</div>
+                            <div class="text-xs text-gray-400">& Multispeciality</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Providing world-class healthcare with compassion and excellence since 2024.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-heading font-bold text-lg mb-8">Quick Links</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="{{ url_for('home') }}" class="text-gray-400 hover:text-medical-teal transition-all duration-300 hover:translate-x-1 inline-block">Home</a></li>
+                        <li><a href="{{ url_for('about') }}" class="text-gray-400 hover:text-medical-teal transition-all duration-300 hover:translate-x-1 inline-block">About Us</a></li>
+                        <li><a href="{{ url_for('departments') }}" class="text-gray-400 hover:text-medical-teal transition-all duration-300 hover:translate-x-1 inline-block">Departments</a></li>
+                        <li><a href="{{ url_for('doctors') }}" class="text-gray-400 hover:text-medical-teal transition-all duration-300 hover:translate-x-1 inline-block">Our Doctors</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-heading font-bold text-lg mb-8">Services</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="{{ url_for('book_appointment') }}" class="text-gray-400 hover:text-medical-teal transition-all duration-300 hover:translate-x-1 inline-block">Book Appointment</a></li>
+                        <li><a href="{{ url_for('emergency') }}" class="text-gray-400 hover:text-medical-teal transition-all duration-300 hover:translate-x-1 inline-block">Emergency Care</a></li>
+                        <li><a href="{{ url_for('contact') }}" class="text-gray-400 hover:text-medical-teal transition-all duration-300 hover:translate-x-1 inline-block">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-heading font-bold text-lg mb-8">Contact Info</h4>
+                    <ul class="space-y-5 text-sm text-gray-400">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt text-medical-teal mt-1"></i>
+                            <span>123 Medical District, Healthcare City, HC 560001</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-phone text-medical-teal"></i>
+                            <span>+91-1800-123-4567</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-medical-teal"></i>
+                            <span>info@trinityneuro.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-16 pt-10 text-center text-sm text-gray-400">
+                <p>&copy; 2024 Trinity Neuro & Multispeciality Hospital. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+    </script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

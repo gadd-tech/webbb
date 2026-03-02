@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Appointment - Trinity Neuro & Multispeciality Hospital{% endblock %}
+
+{% block content %}
+<div class="bg-gradient-to-br from-trinity-navy to-slate-900 text-white py-24" data-testid="appointment-hero">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 text-center">
+        <h1 class="font-heading font-light text-5xl sm:text-6xl lg:text-7xl mb-8">Book an <span class="font-bold">Appointment</span></h1>
+        <p class="text-2xl text-gray-300 max-w-3xl mx-auto">Schedule your consultation with our expert doctors</p>
+    </div>
+</div>
+
+<section class="py-20 -mt-16" data-testid="appointment-form-section">
+    <div class="max-w-4xl mx-auto px-6 md:px-12">
+        <form method="POST" class="bg-white rounded-3xl shadow-2xl p-10 md:p-16 border border-slate-100 fade-in-up" data-testid="appointment-form">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div>
+                    <label class="block text-sm font-semibold text-trinity-navy mb-3">Full Name *</label>
+                    <input type="text" name="patient_name" required class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-5 py-4 focus:ring-4 focus:ring-medical-teal/20 focus:border-medical-teal outline-none transition-all text-lg" placeholder="Enter your full name" data-testid="input-name">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-trinity-navy mb-3">Age *</label>
+                    <input type="number" name="patient_age" required class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-5 py-4 focus:ring-4 focus:ring-medical-teal/20 focus:border-medical-teal outline-none transition-all text-lg" placeholder="Enter your age" data-testid="input-age">
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div>
+                    <label class="block text-sm font-semibold text-trinity-navy mb-3">Email *</label>
+                    <input type="email" name="patient_email" required class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-5 py-4 focus:ring-4 focus:ring-medical-teal/20 focus:border-medical-teal outline-none transition-all text-lg" placeholder="your.email@example.com" data-testid="input-email">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-trinity-navy mb-3">Phone Number *</label>
+                    <input type="tel" name="patient_phone" required class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-5 py-4 focus:ring-4 focus:ring-medical-teal/20 focus:border-medical-teal outline-none transition-all text-lg" placeholder="+91-XXXXXXXXXX" data-testid="input-phone">
+                </div>
+            </div>
+            
+            <div class="mb-8">
+                <label class="block text-sm font-semibold text-trinity-navy mb-3">Select Department *</label>
+                <select name="department" required class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-5 py-4 focus:ring-4 focus:ring-medical-teal/20 focus:border-medical-teal outline-none transition-all text-lg" onchange="loadDoctors(this.value)" data-testid="select-department">
+                    <option value="">Choose a department</option>
+                    {% for dept in departments %}
+                    <option value="{{ dept.name }}">{{ dept.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="mb-8">
+                <label class="block text-sm font-semibold text-trinity-navy mb-3">Select Doctor *</label>
+                <select name="doctor" required class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-5 py-4 focus:ring-4 focus:ring-medical-teal/20 focus:border-medical-teal outline-none transition-all text-lg" id="doctorSelect" data-testid="select-doctor">
+                    <option value="">First select a department</option>
+                </select>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div>
+                    <label class="block text-sm font-semibold text-trinity-navy mb-3">Preferred Date *</label>
+                    <input type="date" name="appointment_date" required class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-5 py-4 focus:ring-4 focus:ring-medical-teal/20 focus:border-medical-teal outline-none transition-all text-lg" data-testid="input-date">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-trinity-navy mb-3">Preferred Time *</label>
+                    <select name="appointment_time" required class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-5 py-4 focus:ring-4 focus:ring-medical-teal/20 focus:border-medical-teal outline-none transition-all text-lg" data-testid="select-time">
+                        <option value="">Choose time slot</option>
+                        <option value="09:00 AM">09:00 AM</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="12:00 PM">12:00 PM</option>
+                        <option value="02:00 PM">02:00 PM</option>
+                        <option value="03:00 PM">03:00 PM</option>
+                        <option value="04:00 PM">04:00 PM</option>
+                        <option value="05:00 PM">05:00 PM</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="mb-10">
+                <label class="block text-sm font-semibold text-trinity-navy mb-3">Reason for Visit *</label>
+                <textarea name="reason" required rows="5" class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-5 py-4 focus:ring-4 focus:ring-medical-teal/20 focus:border-medical-teal outline-none transition-all text-lg" placeholder="Please describe your symptoms or reason for consultation" data-testid="input-reason"></textarea>
+            </div>
+            
+            <button type="submit" class="w-full bg-gradient-to-r from-medical-teal to-teal-600 text-white hover:from-teal-600 hover:to-teal-700 rounded-xl px-10 py-6 font-bold text-xl shadow-2xl hover:shadow-medical-teal/50 transition-all duration-300 hover:scale-[1.02]" data-testid="submit-appointment">
+                <i class="fas fa-calendar-check mr-3"></i> Book Appointment
+            </button>
+        </form>
+    </div>
+</section>
+
+<section class="py-32 bg-gradient-to-b from-white to-neutral-bg" data-testid="info-section">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="text-center mb-16">
+            <h2 class="font-heading font-bold text-5xl text-trinity-navy mb-6">What to Expect</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div class="text-center">
+                <div class="w-20 h-20 bg-gradient-to-br from-medical-teal to-teal-600 rounded-2xl flex items-center justify-center mx-auto mb-8 shadow-xl">
+                    <span class="text-white text-3xl font-bold">1</span>
+                </div>
+                <h3 class="font-heading font-bold text-2xl text-trinity-navy mb-5">Submit Request</h3>
+                <p class="text-neutral-text text-lg leading-relaxed">Fill out the appointment form with your details and preferences</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-20 h-20 bg-gradient-to-br from-medical-teal to-teal-600 rounded-2xl flex items-center justify-center mx-auto mb-8 shadow-xl">
+                    <span class="text-white text-3xl font-bold">2</span>
+                </div>
+                <h3 class="font-heading font-bold text-2xl text-trinity-navy mb-5">Confirmation</h3>
+                <p class="text-neutral-text text-lg leading-relaxed">We'll confirm your appointment via phone or email within 24 hours</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-20 h-20 bg-gradient-to-br from-medical-teal to-teal-600 rounded-2xl flex items-center justify-center mx-auto mb-8 shadow-xl">
+                    <span class="text-white text-3xl font-bold">3</span>
+                </div>
+                <h3 class="font-heading font-bold text-2xl text-trinity-navy mb-5">Visit Hospital</h3>
+                <p class="text-neutral-text text-lg leading-relaxed">Arrive 15 minutes early with necessary documents and ID</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function loadDoctors(department) {
+    const doctorSelect = document.getElementById('doctorSelect');
+    
+    if (!department) {
+        doctorSelect.innerHTML = '<option value="">First select a department</option>';
+        return;
+    }
+    
+    doctorSelect.innerHTML = '<option value="">Loading...</option>';
+    
+    fetch(`/api/doctors/${encodeURIComponent(department)}`)
+        .then(response => response.json())
+        .then(doctors => {
+            if (doctors.length === 0) {
+                doctorSelect.innerHTML = '<option value="">No doctors available for this department</option>';
+            } else {
+                let options = '<option value="">Select a doctor</option>';
+                doctors.forEach(doctor => {
+                    options += `<option value="${doctor.name}">${doctor.name} - ${doctor.qualification}</option>`;
+                });
+                doctorSelect.innerHTML = options;
+            }
+        })
+        .catch(error => {
+            console.error('Error loading doctors:', error);
+            doctorSelect.innerHTML = '<option value="">Error loading doctors</option>';
+        });
+}
+
+const today = new Date().toISOString().split('T')[0];
+document.querySelector('input[name="appointment_date"]').setAttribute('min', today);
+</script>
+{% endblock %}

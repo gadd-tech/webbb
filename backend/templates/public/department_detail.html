@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ department.name }} - Trinity Neuro & Multispeciality Hospital{% endblock %}
+
+{% block content %}
+<div class="bg-trinity-navy text-white py-20" data-testid="department-hero">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="flex items-center space-x-4 mb-6">
+            <div class="w-16 h-16 bg-medical-teal rounded-lg flex items-center justify-center">
+                <i class="fas {{ department.icon }} text-white text-3xl"></i>
+            </div>
+            <h1 class="font-heading font-bold text-5xl" data-testid="department-name">{{ department.name }}</h1>
+        </div>
+        <p class="text-xl text-gray-300 max-w-3xl">{{ department.description }}</p>
+    </div>
+</div>
+
+<section class="py-20 md:py-32" data-testid="services-section">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <h2 class="font-heading font-bold text-4xl text-trinity-navy mb-12">Our Services</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for service in department.services %}
+            <div class="bg-white rounded-xl shadow-sm p-6 border border-slate-100 flex items-start space-x-4" data-testid="service-item-{{ loop.index }}">
+                <div class="w-10 h-10 bg-medical-teal/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <i class="fas fa-check text-medical-teal"></i>
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-lg text-trinity-navy">{{ service }}</h3>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% if doctors %}
+<section class="py-20 md:py-32 bg-white" data-testid="doctors-section">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <h2 class="font-heading font-bold text-4xl text-trinity-navy mb-12">Our Specialists</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {% for doctor in doctors %}
+            <div class="bg-neutral-bg rounded-xl shadow-sm hover:shadow-lg transition-all border border-slate-100 p-6 text-center" data-testid="doctor-card-{{ doctor.id }}">
+                <div class="w-32 h-32 rounded-full overflow-hidden mx-auto mb-6 border-4 border-medical-teal/20">
+                    <img src="{{ doctor.image }}" alt="{{ doctor.name }}" class="w-full h-full object-cover">
+                </div>
+                <h3 class="font-heading font-bold text-xl text-trinity-navy mb-2">{{ doctor.name }}</h3>
+                <p class="text-medical-teal font-medium mb-2">{{ doctor.specialization }}</p>
+                <p class="text-sm text-neutral-text mb-4">{{ doctor.qualification }}</p>
+                <a href="{{ url_for('doctor_detail', doctor_id=doctor.id) }}" class="text-medical-teal hover:text-teal-700 font-medium text-sm" data-testid="view-doctor-{{ doctor.id }}">
+                    View Profile <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="py-20 md:py-32 bg-medical-teal text-white" data-testid="cta-section">
+    <div class="max-w-4xl mx-auto px-6 md:px-12 text-center">
+        <h2 class="font-heading font-bold text-4xl mb-6">Book an Appointment</h2>
+        <p class="text-xl mb-8 text-teal-50">Schedule your consultation with our {{ department.name }} specialists today.</p>
+        <a href="{{ url_for('book_appointment') }}" class="bg-white text-medical-teal hover:bg-gray-100 transition-all rounded-lg px-10 py-4 font-bold shadow-lg hover:shadow-xl inline-block" data-testid="book-appointment-cta">
+            Book Appointment Now
+        </a>
+    </div>
+</section>
+{% endblock %}

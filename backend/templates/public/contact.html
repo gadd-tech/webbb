@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - Trinity Neuro & Multispeciality Hospital{% endblock %}
+
+{% block content %}
+<div class="bg-trinity-navy text-white py-20" data-testid="contact-hero">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 text-center">
+        <h1 class="font-heading font-light text-5xl sm:text-6xl mb-6">Contact <span class="font-bold">Us</span></h1>
+        <p class="text-xl text-gray-300 max-w-3xl mx-auto">We're here to help. Reach out to us for any inquiries or assistance.</p>
+    </div>
+</div>
+
+<section class="py-20 md:py-32" data-testid="contact-content">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div>
+                <h2 class="font-heading font-bold text-4xl text-trinity-navy mb-8">Get in Touch</h2>
+                
+                <div class="space-y-6 mb-12">
+                    <div class="flex items-start space-x-4" data-testid="contact-address">
+                        <div class="w-12 h-12 bg-medical-teal/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-map-marker-alt text-medical-teal text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl text-trinity-navy mb-2">Address</h3>
+                            <p class="text-neutral-text">123 Medical District, Healthcare City<br>HC 560001, India</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4" data-testid="contact-phone">
+                        <div class="w-12 h-12 bg-medical-teal/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-phone text-medical-teal text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl text-trinity-navy mb-2">Phone</h3>
+                            <p class="text-neutral-text">Main: +91-1800-123-4567<br>Emergency: +91-1800-911-911</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4" data-testid="contact-email">
+                        <div class="w-12 h-12 bg-medical-teal/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-envelope text-medical-teal text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl text-trinity-navy mb-2">Email</h3>
+                            <p class="text-neutral-text">General: info@trinityneuro.com<br>Appointments: appointments@trinityneuro.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4" data-testid="contact-hours">
+                        <div class="w-12 h-12 bg-medical-teal/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-clock text-medical-teal text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl text-trinity-navy mb-2">Hours</h3>
+                            <p class="text-neutral-text">Mon-Sat: 8:00 AM - 8:00 PM<br>Sunday: 9:00 AM - 5:00 PM<br>Emergency: 24/7</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <form method="POST" class="bg-white rounded-xl shadow-lg p-8 border border-slate-100" data-testid="contact-form">
+                    <h3 class="font-heading font-bold text-2xl text-trinity-navy mb-6">Send us a Message</h3>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-trinity-navy mb-2">Your Name *</label>
+                        <input type="text" name="name" required class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="Enter your name" data-testid="input-name">
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-trinity-navy mb-2">Your Email *</label>
+                        <input type="email" name="email" required class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="your.email@example.com" data-testid="input-email">
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-trinity-navy mb-2">Phone Number</label>
+                        <input type="tel" name="phone" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="+91-XXXXXXXXXX" data-testid="input-phone">
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-trinity-navy mb-2">Subject *</label>
+                        <input type="text" name="subject" required class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="What is this regarding?" data-testid="input-subject">
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-trinity-navy mb-2">Message *</label>
+                        <textarea name="message" required rows="5" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all" placeholder="Write your message here" data-testid="input-message"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-medical-teal text-white hover:bg-teal-700 transition-all rounded-lg px-8 py-4 font-bold shadow-lg hover:shadow-xl" data-testid="submit-contact">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-20 md:py-32 bg-white" data-testid="map-section">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="bg-slate-100 rounded-xl h-96 flex items-center justify-center border border-slate-200">
+            <p class="text-neutral-text text-center">
+                <i class="fas fa-map-marked-alt text-medical-teal text-5xl mb-4 block"></i>
+                Map integration can be added here
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

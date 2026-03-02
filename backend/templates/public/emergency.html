@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block title %}Emergency Services - Trinity Neuro & Multispeciality Hospital{% endblock %}
+
+{% block content %}
+<div class="bg-red-600 text-white py-20" data-testid="emergency-hero">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 text-center">
+        <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse">
+            <i class="fas fa-ambulance text-red-600 text-5xl"></i>
+        </div>
+        <h1 class="font-heading font-bold text-6xl mb-6" data-testid="emergency-heading">24/7 Emergency Services</h1>
+        <p class="text-2xl mb-8">We're here for you, anytime, day or night</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="tel:+911800911911" class="bg-white text-red-600 hover:bg-gray-100 transition-all rounded-lg px-10 py-5 font-bold text-xl shadow-lg hover:shadow-xl inline-flex items-center justify-center space-x-3" data-testid="call-emergency">
+                <i class="fas fa-phone-alt"></i>
+                <span>Call: +91-1800-911-911</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<section class="py-20 md:py-32" data-testid="emergency-services">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="text-center mb-16">
+            <h2 class="font-heading font-bold text-4xl sm:text-5xl text-trinity-navy mb-4">Emergency Care Services</h2>
+            <p class="text-lg text-neutral-text max-w-2xl mx-auto">Immediate medical attention for life-threatening conditions</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="bg-white rounded-xl shadow-sm p-8 border border-slate-100" data-testid="emergency-service-1">
+                <div class="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-heartbeat text-red-500 text-3xl"></i>
+                </div>
+                <h3 class="font-heading font-bold text-2xl text-trinity-navy mb-4">Cardiac Emergency</h3>
+                <p class="text-neutral-text leading-relaxed">Immediate care for heart attacks, chest pain, and other cardiac emergencies with advanced life support.</p>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm p-8 border border-slate-100" data-testid="emergency-service-2">
+                <div class="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-user-injured text-red-500 text-3xl"></i>
+                </div>
+                <h3 class="font-heading font-bold text-2xl text-trinity-navy mb-4">Trauma Care</h3>
+                <p class="text-neutral-text leading-relaxed">Comprehensive trauma management for accidents, injuries, and emergency surgical cases.</p>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm p-8 border border-slate-100" data-testid="emergency-service-3">
+                <div class="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-brain text-red-500 text-3xl"></i>
+                </div>
+                <h3 class="font-heading font-bold text-2xl text-trinity-navy mb-4">Stroke Unit</h3>
+                <p class="text-neutral-text leading-relaxed">Rapid response stroke care with neurologists available 24/7 for immediate treatment.</p>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm p-8 border border-slate-100" data-testid="emergency-service-4">
+                <div class="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-ambulance text-red-500 text-3xl"></i>
+                </div>
+                <h3 class="font-heading font-bold text-2xl text-trinity-navy mb-4">Ambulance Service</h3>
+                <p class="text-neutral-text leading-relaxed">Fleet of advanced life support ambulances with trained paramedics for rapid response.</p>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm p-8 border border-slate-100" data-testid="emergency-service-5">
+                <div class="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-capsules text-red-500 text-3xl"></i>
+                </div>
+                <h3 class="font-heading font-bold text-2xl text-trinity-navy mb-4">Poison Control</h3>
+                <p class="text-neutral-text leading-relaxed">Emergency treatment for poisoning, overdose, and toxic substance exposure.</p>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm p-8 border border-slate-100" data-testid="emergency-service-6">
+                <div class="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-baby text-red-500 text-3xl"></i>
+                </div>
+                <h3 class="font-heading font-bold text-2xl text-trinity-navy mb-4">Pediatric Emergency</h3>
+                <p class="text-neutral-text leading-relaxed">Specialized emergency care for children with pediatric emergency physicians.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-20 md:py-32 bg-white" data-testid="when-to-call">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="text-center mb-16">
+            <h2 class="font-heading font-bold text-4xl text-trinity-navy mb-4">When to Call Emergency</h2>
+            <p class="text-lg text-neutral-text">Call immediately if you experience any of these symptoms</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div class="flex items-start space-x-4 bg-red-50 rounded-lg p-6 border border-red-100">
+                <i class="fas fa-exclamation-triangle text-red-600 text-2xl mt-1"></i>
+                <div>
+                    <h4 class="font-bold text-trinity-navy mb-2">Chest Pain or Pressure</h4>
+                    <p class="text-sm text-neutral-text">Severe chest pain, especially with shortness of breath</p>
+                </div>
+            </div>
+            
+            <div class="flex items-start space-x-4 bg-red-50 rounded-lg p-6 border border-red-100">
+                <i class="fas fa-exclamation-triangle text-red-600 text-2xl mt-1"></i>
+                <div>
+                    <h4 class="font-bold text-trinity-navy mb-2">Difficulty Breathing</h4>
+                    <p class="text-sm text-neutral-text">Severe shortness of breath or inability to breathe</p>
+                </div>
+            </div>
+            
+            <div class="flex items-start space-x-4 bg-red-50 rounded-lg p-6 border border-red-100">
+                <i class="fas fa-exclamation-triangle text-red-600 text-2xl mt-1"></i>
+                <div>
+                    <h4 class="font-bold text-trinity-navy mb-2">Stroke Symptoms</h4>
+                    <p class="text-sm text-neutral-text">Sudden numbness, confusion, trouble speaking or seeing</p>
+                </div>
+            </div>
+            
+            <div class="flex items-start space-x-4 bg-red-50 rounded-lg p-6 border border-red-100">
+                <i class="fas fa-exclamation-triangle text-red-600 text-2xl mt-1"></i>
+                <div>
+                    <h4 class="font-bold text-trinity-navy mb-2">Severe Bleeding</h4>
+                    <p class="text-sm text-neutral-text">Uncontrolled bleeding or severe injury</p>
+                </div>
+            </div>
+            
+            <div class="flex items-start space-x-4 bg-red-50 rounded-lg p-6 border border-red-100">
+                <i class="fas fa-exclamation-triangle text-red-600 text-2xl mt-1"></i>
+                <div>
+                    <h4 class="font-bold text-trinity-navy mb-2">Unconsciousness</h4>
+                    <p class="text-sm text-neutral-text">Loss of consciousness or severe altered mental state</p>
+                </div>
+            </div>
+            
+            <div class="flex items-start space-x-4 bg-red-50 rounded-lg p-6 border border-red-100">
+                <i class="fas fa-exclamation-triangle text-red-600 text-2xl mt-1"></i>
+                <div>
+                    <h4 class="font-bold text-trinity-navy mb-2">Severe Pain</h4>
+                    <p class="text-sm text-neutral-text">Sudden severe headache, abdominal pain, or trauma</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-20 md:py-32 bg-red-600 text-white" data-testid="emergency-cta">
+    <div class="max-w-4xl mx-auto px-6 md:px-12 text-center">
+        <h2 class="font-heading font-bold text-5xl mb-6">Don't Wait in an Emergency</h2>
+        <p class="text-2xl mb-8">Every second counts. Call us immediately.</p>
+        <a href="tel:+911800911911" class="bg-white text-red-600 hover:bg-gray-100 transition-all rounded-lg px-12 py-5 font-bold text-2xl shadow-lg hover:shadow-xl inline-flex items-center space-x-3" data-testid="emergency-call-button">
+            <i class="fas fa-phone-alt"></i>
+            <span>+91-1800-911-911</span>
+        </a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}Appointments{% endblock %}
+{% block page_title %}Manage Appointments{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex justify-between items-center" data-testid="appointments-header">
+    <div class="flex space-x-2">
+        <a href="{{ url_for('admin_appointments', status='all') }}" class="px-4 py-2 rounded-lg {% if current_filter == 'all' %}bg-medical-teal text-white{% else %}bg-white text-gray-700{% endif %} border border-slate-200 hover:bg-medical-teal hover:text-white transition-all" data-testid="filter-all">All</a>
+        <a href="{{ url_for('admin_appointments', status='Pending') }}" class="px-4 py-2 rounded-lg {% if current_filter == 'Pending' %}bg-yellow-500 text-white{% else %}bg-white text-gray-700{% endif %} border border-slate-200 hover:bg-yellow-500 hover:text-white transition-all" data-testid="filter-pending">Pending</a>
+        <a href="{{ url_for('admin_appointments', status='Confirmed') }}" class="px-4 py-2 rounded-lg {% if current_filter == 'Confirmed' %}bg-green-500 text-white{% else %}bg-white text-gray-700{% endif %} border border-slate-200 hover:bg-green-500 hover:text-white transition-all" data-testid="filter-confirmed">Confirmed</a>
+        <a href="{{ url_for('admin_appointments', status='Completed') }}" class="px-4 py-2 rounded-lg {% if current_filter == 'Completed' %}bg-blue-500 text-white{% else %}bg-white text-gray-700{% endif %} border border-slate-200 hover:bg-blue-500 hover:text-white transition-all" data-testid="filter-completed">Completed</a>
+        <a href="{{ url_for('admin_appointments', status='Cancelled') }}" class="px-4 py-2 rounded-lg {% if current_filter == 'Cancelled' %}bg-red-500 text-white{% else %}bg-white text-gray-700{% endif %} border border-slate-200 hover:bg-red-500 hover:text-white transition-all" data-testid="filter-cancelled">Cancelled</a>
+    </div>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-slate-100" data-testid="appointments-table">
+    <div class="overflow-x-auto">
+        <table class="w-full">
+            <thead class="bg-slate-50">
+                <tr>
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-trinity-navy">ID</th>
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-trinity-navy">Patient</th>
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-trinity-navy">Contact</th>
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-trinity-navy">Department</th>
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-trinity-navy">Doctor</th>
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-trinity-navy">Date & Time</th>
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-trinity-navy">Status</th>
+                    <th class="text-left px-6 py-4 text-sm font-semibold text-trinity-navy">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if appointments %}
+                    {% for appointment in appointments|reverse %}
+                    <tr class="border-t border-slate-100" data-testid="appointment-row-{{ appointment.id }}">
+                        <td class="px-6 py-4 font-medium text-trinity-navy">{{ appointment.id }}</td>
+                        <td class="px-6 py-4">
+                            <div class="font-medium text-trinity-navy">{{ appointment.patient_name }}</div>
+                            <div class="text-xs text-gray-500">Age: {{ appointment.patient_age }}</div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="text-sm text-gray-700">{{ appointment.patient_phone }}</div>
+                            <div class="text-xs text-gray-500">{{ appointment.patient_email }}</div>
+                        </td>
+                        <td class="px-6 py-4 text-gray-700">{{ appointment.department }}</td>
+                        <td class="px-6 py-4 text-gray-700">{{ appointment.doctor }}</td>
+                        <td class="px-6 py-4">
+                            <div class="text-sm text-gray-700">{{ appointment.appointment_date }}</div>
+                            <div class="text-xs text-gray-500">{{ appointment.appointment_time }}</div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-medium 
+                                {% if appointment.status == 'Pending' %}bg-yellow-100 text-yellow-800
+                                {% elif appointment.status == 'Confirmed' %}bg-green-100 text-green-800
+                                {% elif appointment.status == 'Completed' %}bg-blue-100 text-blue-800
+                                {% else %}bg-red-100 text-red-800{% endif %}">
+                                {{ appointment.status }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <form method="POST" action="{{ url_for('update_appointment_status', appointment_id=appointment.id) }}" class="inline">
+                                <select name="status" onchange="this.form.submit()" class="text-sm bg-slate-50 border border-slate-200 rounded px-3 py-1 focus:ring-2 focus:ring-teal-500 outline-none" data-testid="status-select-{{ appointment.id }}">
+                                    <option value="Pending" {% if appointment.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                    <option value="Confirmed" {% if appointment.status == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+                                    <option value="Completed" {% if appointment.status == 'Completed' %}selected{% endif %}>Completed</option>
+                                    <option value="Cancelled" {% if appointment.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                                </select>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="8" class="px-6 py-12 text-center text-gray-500">No appointments found</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
