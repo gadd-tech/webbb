@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Trinity Neuro & Multispeciality Hospital{% endblock %}
+
+{% block content %}
+<div class="relative h-[600px] bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1769698678497-c41f0ab47c3e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBob3NwaXRhbCUyMGJ1aWxkaW5nJTIwZXh0ZXJpb3IlMjBnbGFzcyUyMGNvcnBvcmF0ZXxlbnwwfHx8fDE3NzI0NzI1Nzd8MA&ixlib=rb-4.1.0&q=85');" data-testid="hero-section">
+    <div class="absolute inset-0 bg-gradient-to-r from-trinity-navy/90 to-trinity-navy/70"></div>
+    <div class="relative h-full max-w-7xl mx-auto px-6 md:px-12 flex items-center">
+        <div class="max-w-2xl">
+            <h1 class="font-heading font-light text-5xl sm:text-6xl lg:text-7xl text-white mb-6" data-testid="hero-heading">
+                Excellence in <span class="font-bold">Healthcare</span>
+            </h1>
+            <p class="text-xl text-gray-200 mb-8 leading-relaxed">
+                Advanced neuro care and multispeciality services with compassionate, patient-centered treatment.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="{{ url_for('book_appointment') }}" class="bg-medical-teal text-white hover:bg-teal-700 transition-all rounded-lg px-8 py-4 font-medium shadow-lg hover:shadow-xl text-center" data-testid="hero-book-button">
+                    Book Appointment
+                </a>
+                <a href="{{ url_for('emergency') }}" class="bg-white text-trinity-navy border-2 border-white hover:bg-transparent hover:text-white transition-all rounded-lg px-8 py-4 font-medium text-center" data-testid="hero-emergency-button">
+                    Emergency Services
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="py-20 md:py-32" data-testid="features-section">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-all p-8 text-center border border-slate-100" data-testid="feature-card-1">
+                <div class="w-16 h-16 bg-medical-teal/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-user-doctor text-medical-teal text-3xl"></i>
+                </div>
+                <h3 class="font-heading font-bold text-2xl text-trinity-navy mb-4">Expert Doctors</h3>
+                <p class="text-neutral-text leading-relaxed">Highly qualified and experienced medical professionals dedicated to your care.</p>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-all p-8 text-center border border-slate-100" data-testid="feature-card-2">
+                <div class="w-16 h-16 bg-tech-blue/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-hospital text-tech-blue text-3xl"></i>
+                </div>
+                <h3 class="font-heading font-bold text-2xl text-trinity-navy mb-4">Modern Facilities</h3>
+                <p class="text-neutral-text leading-relaxed">State-of-the-art medical equipment and comfortable patient care environment.</p>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-all p-8 text-center border border-slate-100" data-testid="feature-card-3">
+                <div class="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-clock text-red-500 text-3xl"></i>
+                </div>
+                <h3 class="font-heading font-bold text-2xl text-trinity-navy mb-4">24/7 Emergency</h3>
+                <p class="text-neutral-text leading-relaxed">Round-the-clock emergency services with rapid response medical team.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-20 md:py-32 bg-white" data-testid="departments-section">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="text-center mb-16">
+            <h2 class="font-heading font-bold text-4xl sm:text-5xl text-trinity-navy mb-4" data-testid="departments-heading">Our Departments</h2>
+            <p class="text-lg text-neutral-text max-w-2xl mx-auto">Comprehensive medical services across multiple specialties</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {% for dept in departments %}
+            <a href="{{ url_for('department_detail', dept_id=dept.id) }}" class="bg-neutral-bg rounded-xl shadow-sm hover:shadow-md transition-all border border-slate-100 group overflow-hidden" data-testid="department-card-{{ dept.id }}">
+                <div class="h-48 bg-cover bg-center" style="background-image: url('{{ dept.image }}');"></div>
+                <div class="p-6">
+                    <div class="flex items-center space-x-3 mb-3">
+                        <div class="w-10 h-10 bg-medical-teal/10 rounded-lg flex items-center justify-center">
+                            <i class="fas {{ dept.icon }} text-medical-teal"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-trinity-navy group-hover:text-medical-teal transition-all">{{ dept.name }}</h3>
+                    </div>
+                    <p class="text-neutral-text text-sm line-clamp-2">{{ dept.description }}</p>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-12">
+            <a href="{{ url_for('departments') }}" class="bg-trinity-navy text-white hover:bg-slate-800 transition-all rounded-lg px-8 py-3 font-medium shadow-lg hover:shadow-xl inline-block" data-testid="view-all-departments">
+                View All Departments
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="py-20 md:py-32" data-testid="doctors-section">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="text-center mb-16">
+            <h2 class="font-heading font-bold text-4xl sm:text-5xl text-trinity-navy mb-4" data-testid="doctors-heading">Meet Our Doctors</h2>
+            <p class="text-lg text-neutral-text max-w-2xl mx-auto">Experienced medical professionals committed to your health</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {% for doctor in doctors %}
+            <div class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-all border border-slate-100 p-6 text-center" data-testid="doctor-card-{{ doctor.id }}">
+                <div class="w-32 h-32 rounded-full overflow-hidden mx-auto mb-6 border-4 border-medical-teal/20">
+                    <img src="{{ doctor.image }}" alt="{{ doctor.name }}" class="w-full h-full object-cover">
+                </div>
+                <h3 class="font-heading font-bold text-xl text-trinity-navy mb-2">{{ doctor.name }}</h3>
+                <p class="text-medical-teal font-medium mb-2">{{ doctor.specialization }}</p>
+                <p class="text-sm text-neutral-text mb-4">{{ doctor.qualification }}</p>
+                <a href="{{ url_for('doctor_detail', doctor_id=doctor.id) }}" class="text-medical-teal hover:text-teal-700 font-medium text-sm" data-testid="view-doctor-{{ doctor.id }}">
+                    View Profile <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-12">
+            <a href="{{ url_for('doctors') }}" class="bg-trinity-navy text-white hover:bg-slate-800 transition-all rounded-lg px-8 py-3 font-medium shadow-lg hover:shadow-xl inline-block" data-testid="view-all-doctors">
+                View All Doctors
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="py-20 md:py-32 bg-medical-teal text-white" data-testid="cta-section">
+    <div class="max-w-4xl mx-auto px-6 md:px-12 text-center">
+        <h2 class="font-heading font-bold text-4xl sm:text-5xl mb-6">Ready to Get Started?</h2>
+        <p class="text-xl mb-8 text-teal-50">Book your appointment today and experience world-class healthcare.</p>
+        <a href="{{ url_for('book_appointment') }}" class="bg-white text-medical-teal hover:bg-gray-100 transition-all rounded-lg px-10 py-4 font-bold shadow-lg hover:shadow-xl inline-block" data-testid="cta-book-button">
+            Book Appointment Now
+        </a>
+    </div>
+</section>
+{% endblock %}

@@ -12,5 +12,19 @@
     "reason": "Regular checkup",
     "status": "Pending",
     "created_at": "2026-03-02 17:54:27"
+  },
+  {
+    "id": 2,
+    "patient_name": "Sarah Johnson",
+    "patient_email": "sarah@test.com",
+    "patient_phone": " 91-9876543222",
+    "patient_age": "28",
+    "department": "Neurology",
+    "doctor": "Dr. Priya Sharma",
+    "appointment_date": "2024-12-25",
+    "appointment_time": "11:00 AM",
+    "reason": "Consultation for headaches",
+    "status": "Pending",
+    "created_at": "2026-03-02 18:25:46"
   }
 ]
