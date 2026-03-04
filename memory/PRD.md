@@ -85,7 +85,7 @@ Build a professional, corporate-level Multi-Speciality Hospital Website with:
 - **Password:** `Admin123`
 
 ## Project Health
-- **Working:** All public pages, admin panel, appointment booking, doctor dropdown
+- **Working:** All public pages, admin panel (Dashboard, Appointments, Doctors, Departments), appointment booking, doctor dropdown
 - **MOCKED:** Notification system (WhatsApp, Email, SMS) - requires Twilio and SMTP credentials in `/app/hospital/.env`
 
 ## Prioritized Backlog
