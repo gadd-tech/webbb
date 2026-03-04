@@ -4,9 +4,25 @@ import os
 from datetime import datetime
 from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
+import logging
+from threading import Thread
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
+
+# Import notification services
+from services import whatsapp_service, email_service
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
-app.secret_key = 'trinity-neuro-hospital-secret-key-2024'
+app.secret_key = os.getenv('FLASK_SECRET_KEY', 'trinity-neuro-hospital-secret-key-2024')
 
 DATA_DIR = 'data'
 
@@ -91,8 +107,35 @@ def book_appointment():
             'created_at': datetime.now().strftime('%Y-%m-%d %H:%M:%S')
         }
         
+        # Save appointment to JSON
         appointments.append(new_appointment)
         save_json('appointments.json', appointments)
+        
+        # Send notifications in background thread to avoid blocking
+        def send_notifications():
+            """Send WhatsApp and Email notifications in background"""
+            try:
+                # Send WhatsApp notification
+                whatsapp_success, whatsapp_msg = whatsapp_service.send_appointment_notification(new_appointment)
+                if whatsapp_success:
+                    logger.info(f"WhatsApp notification sent for appointment #{new_appointment['id']}")
+                else:
+                    logger.warning(f"WhatsApp notification failed: {whatsapp_msg}")
+                
+                # Send Email notification (independent of WhatsApp)
+                email_success, email_msg = email_service.send_appointment_notification(new_appointment)
+                if email_success:
+                    logger.info(f"Email notification sent for appointment #{new_appointment['id']}")
+                else:
+                    logger.warning(f"Email notification failed: {email_msg}")
+                    
+            except Exception as e:
+                logger.error(f"Error in notification thread: {str(e)}")
+        
+        # Start background thread for notifications
+        notification_thread = Thread(target=send_notifications)
+        notification_thread.daemon = True
+        notification_thread.start()
         
         flash('Appointment booked successfully! We will contact you soon.', 'success')
         return redirect(url_for('book_appointment'))
