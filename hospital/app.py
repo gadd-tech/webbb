@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Import notification services
-from services import whatsapp_service, email_service
+from services import whatsapp_service, email_service, sms_service, reminder_scheduler
 
 # Configure logging
 logging.basicConfig(
@@ -111,33 +111,61 @@ def book_appointment():
         appointments.append(new_appointment)
         save_json('appointments.json', appointments)
         
-        # Send notifications in background thread to avoid blocking
-        def send_notifications():
-            """Send WhatsApp and Email notifications in background"""
+        # Send all notifications in background thread to avoid blocking
+        def send_all_notifications():
+            """
+            Send 4 immediate notifications + schedule SMS reminder
+            1. WhatsApp to Hospital
+            2. WhatsApp to Patient
+            3. Email to Hospital  
+            4. Email to Patient
+            5. Schedule SMS reminder (2 hours before)
+            """
             try:
-                # Send WhatsApp notification
-                whatsapp_success, whatsapp_msg = whatsapp_service.send_appointment_notification(new_appointment)
-                if whatsapp_success:
-                    logger.info(f"WhatsApp notification sent for appointment #{new_appointment['id']}")
+                # 1. Send WhatsApp alert to Hospital
+                hospital_whatsapp_success, hospital_whatsapp_msg = whatsapp_service.send_hospital_alert(new_appointment)
+                if hospital_whatsapp_success:
+                    logger.info(f"✅ Hospital WhatsApp alert sent for appointment #{new_appointment['id']}")
                 else:
-                    logger.warning(f"WhatsApp notification failed: {whatsapp_msg}")
+                    logger.warning(f"⚠️ Hospital WhatsApp failed: {hospital_whatsapp_msg}")
                 
-                # Send Email notification (independent of WhatsApp)
-                email_success, email_msg = email_service.send_appointment_notification(new_appointment)
-                if email_success:
-                    logger.info(f"Email notification sent for appointment #{new_appointment['id']}")
+                # 2. Send WhatsApp confirmation to Patient
+                patient_whatsapp_success, patient_whatsapp_msg = whatsapp_service.send_patient_confirmation(new_appointment)
+                if patient_whatsapp_success:
+                    logger.info(f"✅ Patient WhatsApp confirmation sent for appointment #{new_appointment['id']}")
                 else:
-                    logger.warning(f"Email notification failed: {email_msg}")
+                    logger.warning(f"⚠️ Patient WhatsApp failed: {patient_whatsapp_msg}")
+                
+                # 3. Send Email notification to Hospital
+                hospital_email_success, hospital_email_msg = email_service.send_hospital_notification(new_appointment)
+                if hospital_email_success:
+                    logger.info(f"✅ Hospital email sent for appointment #{new_appointment['id']}")
+                else:
+                    logger.warning(f"⚠️ Hospital email failed: {hospital_email_msg}")
+                
+                # 4. Send Email confirmation to Patient
+                patient_email_success, patient_email_msg = email_service.send_patient_confirmation(new_appointment)
+                if patient_email_success:
+                    logger.info(f"✅ Patient email confirmation sent for appointment #{new_appointment['id']}")
+                else:
+                    logger.warning(f"⚠️ Patient email failed: {patient_email_msg}")
+                
+                # 5. Schedule SMS reminder (2 hours before appointment)
+                reminder_success, reminder_msg = reminder_scheduler.schedule_reminder(new_appointment)
+                if reminder_success:
+                    logger.info(f"✅ SMS reminder scheduled: {reminder_msg}")
+                else:
+                    logger.warning(f"⚠️ SMS reminder scheduling failed: {reminder_msg}")
                     
             except Exception as e:
-                logger.error(f"Error in notification thread: {str(e)}")
+                logger.error(f"❌ Error in notification thread: {str(e)}")
         
-        # Start background thread for notifications
-        notification_thread = Thread(target=send_notifications)
+        # Start background thread for all notifications
+        notification_thread = Thread(target=send_all_notifications)
         notification_thread.daemon = True
         notification_thread.start()
         
-        flash('Appointment booked successfully! We will contact you soon.', 'success')
+        flash('Appointment booked successfully! You will receive confirmation via WhatsApp and Email shortly.', 'success')
         return redirect(url_for('book_appointment'))
     
     departments_list = load_json('departments.json')
