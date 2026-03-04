@@ -46,6 +46,10 @@ Build a professional, corporate-level Multi-Speciality Hospital Website with:
 - **FIXED P1:** Appointment page background
   - Replaced solid blue gradient with hospital building photograph
   - Added semi-transparent overlay for text readability
+- **FIXED:** Hero sections on About, Departments, Doctors, and Contact pages
+  - Root cause: Templates used undefined CSS classes (`bg-trinity-navy`, `text-medical-teal`, `font-heading`, etc.)
+  - Solution: Updated all four templates to use proper Tailwind classes defined in `base.html`
+  - Added consistent hospital background images with overlay to all pages
 
 ## Technology Stack
 - **Backend:** Python 3, Flask

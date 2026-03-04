@@ -3,100 +3,107 @@
 {% block title %}About Us - Trinity Neuro & Multispeciality Hospital{% endblock %}
 
 {% block content %}
-<div class="bg-trinity-navy text-white py-20" data-testid="about-hero">
-    <div class="max-w-7xl mx-auto px-6 md:px-12 text-center">
-        <h1 class="font-heading font-light text-5xl sm:text-6xl mb-6">About <span class="font-bold">Trinity Neuro</span></h1>
-        <p class="text-xl text-gray-300 max-w-3xl mx-auto">Committed to providing exceptional healthcare with compassion, innovation, and excellence.</p>
+<!-- Hero Section with Hospital Background -->
+<section class="py-20 relative" data-testid="about-hero">
+    <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1769698678497-c41f0ab47c3e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxNzV8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBob3NwaXRhbCUyMGJ1aWxkaW5nJTIwbWVkaWNhbCUyMGNlbnRlciUyMGV4dGVyaW9yfGVufDB8fHx8MTc3MjYwNDEwOHww&ixlib=rb-4.1.0&q=85" 
+             alt="Hospital Building" 
+             class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-br from-primary-900/85 to-medical-800/80"></div>
     </div>
-</div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center relative z-10">
+        <h1 class="font-display text-4xl lg:text-5xl text-white mb-4">About <span class="font-bold">Trinity Neuro</span></h1>
+        <p class="text-xl text-primary-100 max-w-2xl mx-auto">Committed to providing exceptional healthcare with compassion, innovation, and excellence.</p>
+    </div>
+</section>
 
-<section class="py-20 md:py-32" data-testid="about-story">
-    <div class="max-w-7xl mx-auto px-6 md:px-12">
+<section class="py-20" data-testid="about-story">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
-                <h2 class="font-heading font-bold text-4xl text-trinity-navy mb-6">Our Story</h2>
-                <p class="text-neutral-text leading-relaxed mb-4">
+                <h2 class="font-display text-3xl lg:text-4xl text-gray-900 mb-6">Our Story</h2>
+                <p class="text-gray-600 leading-relaxed mb-4">
                     Trinity Neuro & Multispeciality Hospital was established with a vision to provide world-class healthcare services to our community. We combine advanced medical technology with compassionate care to ensure the best outcomes for our patients.
                 </p>
-                <p class="text-neutral-text leading-relaxed mb-4">
+                <p class="text-gray-600 leading-relaxed mb-4">
                     Our team of highly qualified doctors and healthcare professionals are dedicated to delivering personalized treatment plans tailored to each patient's unique needs.
                 </p>
-                <p class="text-neutral-text leading-relaxed">
+                <p class="text-gray-600 leading-relaxed">
                     With state-of-the-art facilities and a patient-centric approach, we strive to be the healthcare provider of choice in the region.
                 </p>
             </div>
-            <div class="rounded-xl overflow-hidden shadow-lg">
+            <div class="rounded-xl overflow-hidden shadow-large">
                 <img src="https://images.unsplash.com/photo-1755189118414-14c8dacdb082?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwxfHxkb2N0b3IlMjBwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMHdoaXRlJTIwY29hdCUyMHN0ZXRob3Njb3BlfGVufDB8fHx8MTc3MjQ3MjU3OHww&ixlib=rb-4.1.0&q=85" alt="Medical Team" class="w-full h-full object-cover">
             </div>
         </div>
     </div>
 </section>
 
-<section class="py-20 md:py-32 bg-white" data-testid="about-values">
-    <div class="max-w-7xl mx-auto px-6 md:px-12">
-        <div class="text-center mb-16">
-            <h2 class="font-heading font-bold text-4xl sm:text-5xl text-trinity-navy mb-4">Our Values</h2>
-            <p class="text-lg text-neutral-text max-w-2xl mx-auto">The principles that guide everything we do</p>
+<section class="py-20 bg-gray-50" data-testid="about-values">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="text-center mb-12 section-divider pt-8">
+            <h2 class="font-display text-3xl lg:text-4xl text-gray-900 mb-4">Our Values</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">The principles that guide everything we do</p>
         </div>
         
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="text-center" data-testid="value-card-1">
-                <div class="w-20 h-20 bg-medical-teal/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <i class="fas fa-heart text-medical-teal text-4xl"></i>
+            <div class="text-center card-premium bg-white rounded-xl p-8 shadow-soft" data-testid="value-card-1">
+                <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-heart text-primary-600 text-2xl"></i>
                 </div>
-                <h3 class="font-heading font-bold text-2xl text-trinity-navy mb-4">Compassion</h3>
-                <p class="text-neutral-text leading-relaxed">We treat every patient with empathy, respect, and dignity, understanding that healthcare is deeply personal.</p>
+                <h3 class="font-display text-xl text-gray-900 mb-4">Compassion</h3>
+                <p class="text-gray-600 leading-relaxed">We treat every patient with empathy, respect, and dignity, understanding that healthcare is deeply personal.</p>
             </div>
             
-            <div class="text-center" data-testid="value-card-2">
-                <div class="w-20 h-20 bg-tech-blue/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <i class="fas fa-award text-tech-blue text-4xl"></i>
+            <div class="text-center card-premium bg-white rounded-xl p-8 shadow-soft" data-testid="value-card-2">
+                <div class="w-16 h-16 bg-medical-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-award text-medical-600 text-2xl"></i>
                 </div>
-                <h3 class="font-heading font-bold text-2xl text-trinity-navy mb-4">Excellence</h3>
-                <p class="text-neutral-text leading-relaxed">We maintain the highest standards in medical care, continuously improving and staying at the forefront of healthcare.</p>
+                <h3 class="font-display text-xl text-gray-900 mb-4">Excellence</h3>
+                <p class="text-gray-600 leading-relaxed">We maintain the highest standards in medical care, continuously improving and staying at the forefront of healthcare.</p>
             </div>
             
-            <div class="text-center" data-testid="value-card-3">
-                <div class="w-20 h-20 bg-purple-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <i class="fas fa-lightbulb text-purple-500 text-4xl"></i>
+            <div class="text-center card-premium bg-white rounded-xl p-8 shadow-soft" data-testid="value-card-3">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-lightbulb text-purple-600 text-2xl"></i>
                 </div>
-                <h3 class="font-heading font-bold text-2xl text-trinity-navy mb-4">Innovation</h3>
-                <p class="text-neutral-text leading-relaxed">We embrace cutting-edge technology and innovative treatment methods to provide the best possible outcomes.</p>
+                <h3 class="font-display text-xl text-gray-900 mb-4">Innovation</h3>
+                <p class="text-gray-600 leading-relaxed">We embrace cutting-edge technology and innovative treatment methods to provide the best possible outcomes.</p>
             </div>
         </div>
     </div>
 </section>
 
-<section class="py-20 md:py-32" data-testid="about-facilities">
-    <div class="max-w-7xl mx-auto px-6 md:px-12">
-        <div class="text-center mb-16">
-            <h2 class="font-heading font-bold text-4xl sm:text-5xl text-trinity-navy mb-4">World-Class Facilities</h2>
-            <p class="text-lg text-neutral-text max-w-2xl mx-auto">Modern infrastructure designed for patient comfort and advanced care</p>
+<section class="py-20" data-testid="about-facilities">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="text-center mb-12 section-divider pt-8">
+            <h2 class="font-display text-3xl lg:text-4xl text-gray-900 mb-4">World-Class Facilities</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">Modern infrastructure designed for patient comfort and advanced care</p>
         </div>
         
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="bg-white rounded-xl shadow-sm p-6 border border-slate-100" data-testid="facility-item-1">
-                <i class="fas fa-procedures text-medical-teal text-3xl mb-4"></i>
-                <h4 class="font-heading font-bold text-lg text-trinity-navy mb-2">200+ Beds</h4>
-                <p class="text-sm text-neutral-text">Comfortable patient rooms with modern amenities</p>
+            <div class="card-premium bg-white rounded-xl shadow-soft p-6 border border-gray-100" data-testid="facility-item-1">
+                <i class="fas fa-procedures text-primary-600 text-3xl mb-4"></i>
+                <h4 class="font-display text-lg text-gray-900 mb-2">200+ Beds</h4>
+                <p class="text-sm text-gray-600">Comfortable patient rooms with modern amenities</p>
             </div>
             
-            <div class="bg-white rounded-xl shadow-sm p-6 border border-slate-100" data-testid="facility-item-2">
-                <i class="fas fa-microscope text-medical-teal text-3xl mb-4"></i>
-                <h4 class="font-heading font-bold text-lg text-trinity-navy mb-2">Advanced Lab</h4>
-                <p class="text-sm text-neutral-text">State-of-the-art diagnostic facilities</p>
+            <div class="card-premium bg-white rounded-xl shadow-soft p-6 border border-gray-100" data-testid="facility-item-2">
+                <i class="fas fa-microscope text-primary-600 text-3xl mb-4"></i>
+                <h4 class="font-display text-lg text-gray-900 mb-2">Advanced Lab</h4>
+                <p class="text-sm text-gray-600">State-of-the-art diagnostic facilities</p>
             </div>
             
-            <div class="bg-white rounded-xl shadow-sm p-6 border border-slate-100" data-testid="facility-item-3">
-                <i class="fas fa-ambulance text-medical-teal text-3xl mb-4"></i>
-                <h4 class="font-heading font-bold text-lg text-trinity-navy mb-2">24/7 Ambulance</h4>
-                <p class="text-sm text-neutral-text">Quick emergency response service</p>
+            <div class="card-premium bg-white rounded-xl shadow-soft p-6 border border-gray-100" data-testid="facility-item-3">
+                <i class="fas fa-ambulance text-primary-600 text-3xl mb-4"></i>
+                <h4 class="font-display text-lg text-gray-900 mb-2">24/7 Ambulance</h4>
+                <p class="text-sm text-gray-600">Quick emergency response service</p>
             </div>
             
-            <div class="bg-white rounded-xl shadow-sm p-6 border border-slate-100" data-testid="facility-item-4">
-                <i class="fas fa-x-ray text-medical-teal text-3xl mb-4"></i>
-                <h4 class="font-heading font-bold text-lg text-trinity-navy mb-2">Modern Imaging</h4>
-                <p class="text-sm text-neutral-text">CT, MRI, and X-ray facilities</p>
+            <div class="card-premium bg-white rounded-xl shadow-soft p-6 border border-gray-100" data-testid="facility-item-4">
+                <i class="fas fa-x-ray text-primary-600 text-3xl mb-4"></i>
+                <h4 class="font-display text-lg text-gray-900 mb-2">Modern Imaging</h4>
+                <p class="text-sm text-gray-600">CT, MRI, and X-ray facilities</p>
             </div>
         </div>
     </div>
