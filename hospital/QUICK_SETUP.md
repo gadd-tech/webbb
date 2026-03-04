@@ -53,7 +53,7 @@ sudo supervisorctl restart hospital
 python3 /app/hospital/test_notifications.py
 
 # Book test appointment
-# Visit: https://healthvault-pro-2.preview.emergentagent.com/book-appointment
+# Visit: https://hospital-hub-75.preview.emergentagent.com/book-appointment
 ```
 
 ---

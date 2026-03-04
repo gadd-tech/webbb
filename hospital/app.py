@@ -379,7 +379,7 @@ def delete_department(dept_id):
     flash('Department deleted successfully', 'success')
     return redirect(url_for('admin_departments'))
 
-@app.route('/api/doctors/<specialization>')
+@app.route('/doctors-data/<specialization>')
 def get_doctors_by_specialization(specialization):
     doctors = load_json('doctors.json')
     filtered_doctors = [d for d in doctors if d['specialization'] == specialization]
